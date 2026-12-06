@@ -1,31 +1,0 @@
-
-==============================================================================
-PARTIE 1 - CLUSTER SPARK FASTFOOD.MA
-==============================================================================
-[Stage 0:>                                                          (0 + 0) / 8][Stage 0:>                                                          (0 + 2) / 8][Stage 0:>                                                          (0 + 4) / 8][Stage 0:======================>                                    (3 + 5) / 8]                                                                                Version de Spark        : 3.5.1
-Master                  : spark://spark-master:7077
-AppName                 : FastFood-Partie1-Cluster
-Application ID          : app-20261205162547-0010
-defaultParallelism      : 4
-defaultMinPartitions    : 2
-Spark UI (application)  : http://localhost:4040
-Spark Master UI         : http://localhost:18081 (port interne 8080)
-Spark History Server    : http://localhost:18080
-
-------------------------------------------------------------------------------
-JOB DISTRIBUÉ DE VALIDATION
-------------------------------------------------------------------------------
-Partitions du RDD       : 8
-[Stage 1:=======>                                                   (1 + 5) / 8][Stage 1:=============================>                             (4 + 4) / 8][Stage 1:============================================>              (6 + 2) / 8]                                                                                Nombre d'éléments       : 2000000
-Somme des carrés        : 2666668666667000000
-
-------------------------------------------------------------------------------
-EXECUTORS / WORKERS
-------------------------------------------------------------------------------
-  worker worker-20261205140325-172.22.0.11-33157: host=172.22.0.11 state=ALIVE cores=2 (libres=0) memory=2048 Mo
-  worker worker-20261205140323-172.22.0.10-42089: host=172.22.0.10 state=ALIVE cores=2 (libres=0) memory=2048 Mo
-  total : 2 workers, 4 cœurs, 4096 Mo
-
-==============================================================================
-PARTIE 1 TERMINÉE
-==============================================================================

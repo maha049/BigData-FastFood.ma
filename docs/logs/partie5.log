@@ -1,396 +1,0 @@
-
-==============================================================================
-PARTIE 5 - STRUCTURED STREAMING DEPUIS KAFKA
-==============================================================================
-Kafka   : kafka:29092
-Topic   : orders
-Départ  : earliest
-Durée   : 90 s
-
-------------------------------------------------------------------------------
-SUPPRESSION DES CHECKPOINTS
-------------------------------------------------------------------------------
-  checkpoint supprimé : s3a://lake/checkpoints/partie5_bronze
-26/12/05 16:32:21 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-a339ff08-3e31-47d6-bfd0-4b1c2aaa49c7. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
-26/12/05 16:32:21 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-26/12/05 16:32:22 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-26/12/05 16:32:24 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
-26/12/05 16:32:24 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-462b291f-488f-4721-81a5-361005460c02. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
-26/12/05 16:32:24 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-26/12/05 16:32:24 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
-26/12/05 16:32:25 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
-26/12/05 16:32:25 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-7d413988-8fd6-4fdf-aed7-0db1d970a97a. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
-26/12/05 16:32:25 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-
-Requêtes démarrées :
-  - q5_raw_console (id=e4f869b3-8ffa-4830-be45-3a98a91d5512)
-  - q5_counts_city_status (id=4a15ed67-f597-4d2c-bc7a-15cfbe1e6f97)
-  - q5_bronze_raw (id=a23cf894-fa91-4617-86b1-56a43160bc8e)
-  - q5_window_watermark (id=bac3842c-ef6b-4a8a-a432-9cde10578c52)
-
-------------------------------------------------------------------------------
-WATERMARK DE 10 MINUTES : QUE DEVIENT UN ÉVÉNEMENT EN RETARD ?
-------------------------------------------------------------------------------
-Le watermark suit le maximum d'event_time observé moins 10 minutes.
-Un événement dont event_time est antérieur à ce seuil est considéré
-comme 'trop tardif' :
-  - il est ignoré par les agrégations stateful (q5_window) : sa fenêtre
-    est déjà considérée comme close, la ligne n'est jamais émise ;
-  - il reste écrit dans Bronze (q5_bronze_raw), qui n'applique pas
-    de watermark : le lac conserve donc la donnée brute.
-Exemple : à 12h30, un événement daté 12h15 arrive avec 15 min de retard.
-Le watermark est à 12h20 : l'événement est exclu de la fenêtre 12h10-12h20
-et des KPI, mais présent dans bronze/orders_raw.
-En mode complete (q5_counts), l'agrégat est recalculé sur tout l'état
-encore retenu ; le watermark limite la taille de cet état, il ne
-'corrige' pas un KPI déjà publié. C'est pourquoi la couche Gold de la
-Partie 6 utilise append : une fenêtre n'est écrite qu'une seule fois.
-
-Exécution pendant 90 s (Ctrl+C pour arrêter)...
-26/12/05 16:32:25 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
-[Stage 0:>                                                          (0 + 0) / 3][Stage 0:>                  (0 + 3) / 3][Stage 1:>                  (0 + 1) / 3][Stage 0:>    (0 + 3) / 3][Stage 1:>    (0 + 1) / 3][Stage 3:>    (0 + 0) / 3][Stage 0:>    (0 + 3) / 3][Stage 1:>    (0 + 3) / 3][Stage 3:>    (0 + 0) / 3][Stage 0:===> (2 + 1) / 3][Stage 1:>    (0 + 3) / 3][Stage 3:>    (0 + 0) / 3][Stage 1:======>            (1 + 2) / 3][Stage 3:>                  (0 + 1) / 3]                                                                                -------------------------------------------
-Batch: 0
--------------------------------------------
-[Stage 1:======>            (1 + 2) / 3][Stage 3:>                  (0 + 1) / 3][Stage 3:===================>                                       (1 + 2) / 3][Stage 2:>                  (0 + 2) / 8][Stage 3:======>            (1 + 2) / 3][Stage 2:>                                                          (0 + 4) / 8][Stage 2:>                  (0 + 4) / 8][Stage 4:>                  (0 + 0) / 8]+------+----------+---------+-----------+----------+-------------------+-----------------------+
-|offset|city      |status   |order_id   |amount_mad|event_time         |kafka_timestamp        |
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-|0     |Marrakech |CREATED  |ORD-0000001|120.94    |2026-12-05 14:00:08|2026-12-05 14:04:13.046|
-|1     |Casablanca|CREATED  |ORD-0000003|83.06     |2026-12-05 14:04:13|2026-12-05 14:04:13.147|
-|2     |Rabat     |CREATED  |ORD-0000005|298.58    |2026-12-05 14:04:13|2026-12-05 14:04:13.297|
-|3     |Casablanca|PICKED_UP|ORD-0000003|83.06     |2026-12-05 14:01:40|2026-12-05 14:04:13.397|
-|4     |Casablanca|DELIVERED|ORD-0000003|83.06     |2026-12-05 14:04:13|2026-12-05 14:04:13.548|
-|5     |Marrakech |PICKED_UP|ORD-0000001|120.94    |2026-12-05 14:04:13|2026-12-05 14:04:13.648|
-|6     |Marrakech |CREATED  |ORD-0000008|84.43     |2026-12-05 14:04:13|2026-12-05 14:04:13.749|
-|7     |Rabat     |PICKED_UP|ORD-0000005|298.58    |2026-12-05 14:04:13|2026-12-05 14:04:13.799|
-|8     |Marrakech |PICKED_UP|ORD-0000008|84.43     |2026-12-05 14:04:13|2026-12-05 14:04:13.85 |
-|9     |Marrakech |DELIVERED|ORD-0000008|84.43     |2026-12-05 14:04:13|2026-12-05 14:04:13.95 |
-|10    |Marrakech |DELIVERED|ORD-0000001|120.94    |2026-12-05 14:04:14|2026-12-05 14:04:14.103|
-|11    |Rabat     |DELIVERED|ORD-0000005|298.58    |2026-12-05 14:04:14|2026-12-05 14:04:14.355|
-|12    |Casablanca|CREATED  |ORD-0000015|144.72    |2026-12-05 14:04:14|2026-12-05 14:04:14.505|
-|13    |Casablanca|CREATED  |ORD-0000015|144.72    |2026-12-05 14:04:14|2026-12-05 14:04:14.506|
-|14    |Marrakech |CREATED  |ORD-0000019|396.61    |2026-12-05 13:54:53|2026-12-05 14:04:15.158|
-|15    |Tanger    |CREATED  |ORD-0000020|201.05    |2026-12-05 14:04:15|2026-12-05 14:04:15.308|
-|16    |Marrakech |CREATED  |ORD-0000021|196.87    |2026-12-05 14:04:15|2026-12-05 14:04:15.358|
-|17    |Marrakech |CREATED  |ORD-0000021|196.87    |2026-12-05 14:04:15|2026-12-05 14:04:15.359|
-|18    |Marrakech |CREATED  |ORD-0000023|350.09    |2026-12-05 14:04:15|2026-12-05 14:04:15.459|
-|19    |Marrakech |PICKED_UP|ORD-0000023|350.09    |2026-12-05 14:04:15|2026-12-05 14:04:15.559|
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-only showing top 20 rows
-
-26/12/05 16:32:57 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 15000 milliseconds, but spent 35475 milliseconds
-[Stage 2:====>              (2 + 4) / 8][Stage 4:>                  (0 + 0) / 8][Stage 2:=========>         (4 + 4) / 8][Stage 4:>                  (0 + 0) / 8][Stage 2:==============>    (6 + 2) / 8][Stage 4:>                  (0 + 2) / 8]                                                                                -------------------------------------------
-Batch: 0
--------------------------------------------
-[Stage 4:>                  (0 + 4) / 8][Stage 5:>                  (0 + 0) / 3]+-------------------+-------------------+----------+------------+---------+
-|debut              |fin                |city      |nb_commandes|ca_mad   |
-+-------------------+-------------------+----------+------------+---------+
-|2026-12-05 14:00:00|2026-12-05 14:10:00|Marrakech |389         |88953.35 |
-|2026-12-05 13:50:00|2026-12-05 14:00:00|Casablanca|24          |5904.05  |
-|2026-12-05 14:00:00|2026-12-05 14:10:00|Tanger    |387         |83012.76 |
-|2026-12-05 13:50:00|2026-12-05 14:00:00|Tanger    |11          |2116.19  |
-|2026-12-05 13:50:00|2026-12-05 14:00:00|Rabat     |16          |2839.99  |
-|2026-12-05 14:00:00|2026-12-05 14:10:00|Rabat     |382         |88988.88 |
-|2026-12-05 13:50:00|2026-12-05 14:00:00|Marrakech |14          |3986.67  |
-|2026-12-05 14:00:00|2026-12-05 14:10:00|Casablanca|776         |171350.14|
-+-------------------+-------------------+----------+------------+---------+
-
-26/12/05 16:33:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 30000 milliseconds, but spent 34754 milliseconds
-[Stage 4:=>   (2 + 4) / 8][Stage 5:>    (0 + 0) / 3][Stage 6:>    (0 + 0) / 3][Stage 4:==>  (4 + 4) / 8][Stage 5:>    (0 + 0) / 3][Stage 6:>    (0 + 0) / 3][Stage 4:===> (5 + 3) / 8][Stage 5:>    (0 + 1) / 3][Stage 6:>    (0 + 0) / 3]                                                                                -------------------------------------------
-Batch: 0
--------------------------------------------
-+----------+---------+-------------+
-|city      |status   |nb_evenements|
-+----------+---------+-------------+
-|Tanger    |DELIVERED|94           |
-|Marrakech |CANCELLED|33           |
-|Casablanca|CANCELLED|106          |
-|Casablanca|PICKED_UP|218          |
-|Marrakech |CREATED  |143          |
-|Casablanca|DELIVERED|181          |
-|Rabat     |DELIVERED|105          |
-|Casablanca|CREATED  |295          |
-|Marrakech |PICKED_UP|119          |
-|Tanger    |CANCELLED|48           |
-|Tanger    |PICKED_UP|109          |
-|Marrakech |DELIVERED|108          |
-|Rabat     |CANCELLED|33           |
-|Rabat     |CREATED  |144          |
-|Rabat     |PICKED_UP|116          |
-|Tanger    |CREATED  |147          |
-+----------+---------+-------------+
-
-[Stage 5:>                  (0 + 3) / 3][Stage 6:>                  (0 + 1) / 3][Stage 5:============>      (2 + 1) / 3][Stage 6:>                  (0 + 3) / 3]                                                                                -------------------------------------------
-Batch: 1
--------------------------------------------
-26/12/05 16:33:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 30000 milliseconds, but spent 40482 milliseconds
-[Stage 6:>                  (0 + 3) / 3][Stage 7:>                  (0 + 1) / 3]+------+----------+---------+-----------+----------+-------------------+-----------------------+
-|offset|city      |status   |order_id   |amount_mad|event_time         |kafka_timestamp        |
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-|681   |Rabat     |CREATED  |ORD-0000694|380.26    |2026-12-05 14:06:17|2026-12-05 14:06:17.923|
-|682   |Casablanca|DELIVERED|ORD-0000693|35.61     |2026-12-05 14:06:17|2026-12-05 14:06:17.973|
-|683   |Marrakech |CREATED  |ORD-0000695|70.38     |2026-12-05 14:06:18|2026-12-05 14:06:18.339|
-|684   |Rabat     |PICKED_UP|ORD-0000694|380.26    |2026-12-05 14:06:18|2026-12-05 14:06:18.439|
-|685   |Rabat     |CANCELLED|ORD-0000694|380.26    |2026-12-05 14:06:18|2026-12-05 14:06:18.546|
-|686   |Rabat     |PICKED_UP|ORD-0000677|161.02    |2026-12-05 14:06:18|2026-12-05 14:06:18.647|
-|687   |Rabat     |CANCELLED|ORD-0000677|161.02    |2026-12-05 14:06:18|2026-12-05 14:06:18.848|
-|688   |Marrakech |PICKED_UP|ORD-0000695|70.38     |2026-12-05 14:06:19|2026-12-05 14:06:19.058|
-|689   |Casablanca|CREATED  |ORD-0000697|399.6     |2026-12-05 14:06:19|2026-12-05 14:06:19.108|
-|690   |Casablanca|PICKED_UP|ORD-0000697|399.6     |2026-12-05 14:06:19|2026-12-05 14:06:19.209|
-|691   |Rabat     |PICKED_UP|ORD-0000681|187.65    |2026-12-05 14:06:19|2026-12-05 14:06:19.361|
-|692   |Marrakech |CREATED  |ORD-0000699|162.93    |2026-12-05 14:06:19|2026-12-05 14:06:19.416|
-|693   |Tanger    |CREATED  |ORD-0000700|236.75    |2026-12-05 14:06:19|2026-12-05 14:06:19.469|
-|694   |Marrakech |PICKED_UP|ORD-0000699|162.93    |2026-12-05 14:06:19|2026-12-05 14:06:19.528|
-|695   |Rabat     |DELIVERED|ORD-0000681|187.65    |2026-12-05 14:06:19|2026-12-05 14:06:19.637|
-|696   |Marrakech |DELIVERED|ORD-0000699|162.93    |2026-12-05 14:06:19|2026-12-05 14:06:19.688|
-|697   |Casablanca|CREATED  |ORD-0000702|74.16     |2026-12-05 14:06:19|2026-12-05 14:06:19.848|
-|698   |Casablanca|DELIVERED|ORD-0000697|399.6     |2026-12-05 14:06:20|2026-12-05 14:06:20.227|
-|699   |Tanger    |CREATED  |ORD-0000704|306.11    |2026-12-05 14:06:20|2026-12-05 14:06:20.291|
-|700   |Tanger    |PICKED_UP|ORD-0000704|306.11    |2026-12-05 14:06:20|2026-12-05 14:06:20.719|
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-only showing top 20 rows
-
-[Stage 6:>                  (0 + 3) / 3][Stage 7:======>            (1 + 0) / 3][Stage 6:>    (0 + 3) / 3][Stage 7:=>   (1 + 0) / 3][Stage 9:=>   (1 + 0) / 3][Stage 6:===> (2 + 1) / 3][Stage 7:=>   (1 + 2) / 3][Stage 9:=>   (1 + 0) / 3]                                                                                [Stage 8:>    (0 + 2) / 8][Stage 9:=>   (1 + 2) / 3][Stage 11:=>  (1 + 0) / 3][Stage 8:>    (0 + 4) / 8][Stage 9:=====(3 + 0) / 3][Stage 11:=>  (1 + 0) / 3][Stage 8:>                  (0 + 4) / 8][Stage 11:======>           (1 + 0) / 3][Stage 8:>    (0 + 4) / 8][Stage 10:>   (0 + 0) / 8][Stage 11:=>  (1 + 0) / 3][Stage 8:=>   (3 + 5) / 8][Stage 10:>   (0 + 0) / 8][Stage 11:=>  (1 + 0) / 3][Stage 8:==>  (4 + 4) / 8][Stage 10:>   (0 + 0) / 8][Stage 11:=>  (1 + 0) / 3][Stage 8:===> (5 + 3) / 8][Stage 10:>   (0 + 1) / 8][Stage 11:=>  (1 + 0) / 3][Stage 8:====>(7 + 1) / 8][Stage 10:>   (0 + 3) / 8][Stage 11:=>  (1 + 0) / 3]-------------------------------------------
-Batch: 1
--------------------------------------------
-                                                                                +-------------------+-------------------+----------+------------+---------+
-|debut              |fin                |city      |nb_commandes|ca_mad   |
-+-------------------+-------------------+----------+------------+---------+
-|2026-12-05 14:00:00|2026-12-05 14:10:00|Marrakech |732         |170456.05|
-|2026-12-05 13:50:00|2026-12-05 14:00:00|Casablanca|38          |8762.35  |
-|2026-12-05 14:00:00|2026-12-05 14:10:00|Tanger    |751         |159011.62|
-|2026-12-05 13:50:00|2026-12-05 14:00:00|Tanger    |20          |3596.51  |
-|2026-12-05 13:50:00|2026-12-05 14:00:00|Rabat     |26          |5516.59  |
-|2026-12-05 14:00:00|2026-12-05 14:10:00|Rabat     |819         |190564.01|
-|2026-12-05 13:50:00|2026-12-05 14:00:00|Marrakech |25          |6364.85  |
-|2026-12-05 14:00:00|2026-12-05 14:10:00|Casablanca|1587        |354281.97|
-+-------------------+-------------------+----------+------------+---------+
-
-[Stage 10:>                 (0 + 4) / 8][Stage 11:======>           (1 + 0) / 3][Stage 10:====>             (2 + 4) / 8][Stage 11:======>           (1 + 0) / 3][Stage 10:=========>        (4 + 4) / 8][Stage 11:======>           (1 + 0) / 3][Stage 10:===============>  (7 + 1) / 8][Stage 11:======>           (1 + 2) / 3]                                                                                -------------------------------------------
-Batch: 1
--------------------------------------------
-+----------+---------+-------------+
-|city      |status   |nb_evenements|
-+----------+---------+-------------+
-|Tanger    |DELIVERED|197          |
-|Marrakech |CANCELLED|75           |
-|Casablanca|CANCELLED|205          |
-|Casablanca|PICKED_UP|444          |
-|Marrakech |CREATED  |273          |
-|Casablanca|DELIVERED|377          |
-|Rabat     |DELIVERED|216          |
-|Casablanca|CREATED  |598          |
-|Marrakech |PICKED_UP|218          |
-|Tanger    |CANCELLED|81           |
-|Tanger    |PICKED_UP|209          |
-|Marrakech |DELIVERED|191          |
-|Rabat     |CANCELLED|79           |
-|Rabat     |CREATED  |305          |
-|Tanger    |CREATED  |284          |
-|Rabat     |PICKED_UP|245          |
-+----------+---------+-------------+
-
--------------------------------------------
-Batch: 2
--------------------------------------------
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-|offset|city      |status   |order_id   |amount_mad|event_time         |kafka_timestamp        |
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-|1362  |Casablanca|CREATED  |ORD-0000092|390.06    |2026-12-05 14:08:00|2026-12-05 14:08:00.424|
-|1363  |Casablanca|CREATED  |ORD-0001264|237.39    |2026-12-05 14:08:00|2026-12-05 14:08:00.576|
-|1364  |Tanger    |CREATED  |ORD-0000093|405.4     |2026-12-05 14:08:00|2026-12-05 14:08:00.579|
-|1365  |Casablanca|CREATED  |ORD-0001267|201.45    |2026-12-05 14:08:00|2026-12-05 14:08:00.832|
-|1366  |Casablanca|PICKED_UP|ORD-0001246|39.45     |2026-12-05 14:05:22|2026-12-05 14:08:00.983|
-|1367  |Marrakech |PICKED_UP|ORD-0000078|403.32    |2026-12-05 14:08:00|2026-12-05 14:08:00.981|
-|1368  |Tanger    |PICKED_UP|ORD-0001240|41.65     |2026-12-05 14:08:01|2026-12-05 14:08:01.033|
-|1369  |Tanger    |CREATED  |ORD-0001268|198.24    |2026-12-05 14:08:01|2026-12-05 14:08:01.084|
-|1370  |Marrakech |PICKED_UP|ORD-0000083|161.25    |2026-12-05 14:08:01|2026-12-05 14:08:01.232|
-|1371  |Tanger    |PICKED_UP|ORD-0001268|198.24    |2026-12-05 14:08:01|2026-12-05 14:08:01.237|
-|1372  |Tanger    |DELIVERED|ORD-0001257|99.44     |2026-12-05 14:08:01|2026-12-05 14:08:01.287|
-|1373  |Casablanca|CANCELLED|ORD-0000074|189.22    |2026-12-05 14:08:01|2026-12-05 14:08:01.383|
-|1374  |Casablanca|CREATED  |ORD-0000097|360.45    |2026-12-05 14:04:03|2026-12-05 14:08:01.433|
-|1375  |Casablanca|DELIVERED|ORD-0001258|342.06    |2026-12-05 14:08:01|2026-12-05 14:08:01.488|
-|1376  |Casablanca|PICKED_UP|ORD-0001264|237.39    |2026-12-05 14:08:01|2026-12-05 14:08:01.638|
-|1377  |Marrakech |DELIVERED|ORD-0000078|403.32    |2026-12-05 14:08:01|2026-12-05 14:08:01.735|
-|1378  |Tanger    |CANCELLED|ORD-0001268|198.24    |2026-12-05 14:08:01|2026-12-05 14:08:01.739|
-|1379  |Casablanca|PICKED_UP|ORD-0000092|390.06    |2026-12-05 14:08:01|2026-12-05 14:08:01.836|
-|1380  |Casablanca|PICKED_UP|ORD-0000079|300.74    |2026-12-05 14:08:01|2026-12-05 14:08:01.986|
-|1381  |Rabat     |CANCELLED|ORD-0000091|157.78    |2026-12-05 14:02:43|2026-12-05 14:08:02.037|
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-only showing top 20 rows
-
--------------------------------------------
-Batch: 3
--------------------------------------------
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-|offset|city      |status   |order_id   |amount_mad|event_time         |kafka_timestamp        |
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-|2043  |Casablanca|PICKED_UP|ORD-0001577|169.41    |2026-12-05 14:09:04|2026-12-05 14:09:04.131|
-|2044  |Casablanca|PICKED_UP|ORD-0000421|168.15    |2026-12-05 14:09:04|2026-12-05 14:09:04.463|
-|2045  |Casablanca|CANCELLED|ORD-0000421|168.15    |2026-12-05 14:09:04|2026-12-05 14:09:04.613|
-|2046  |Casablanca|PICKED_UP|ORD-0001592|103.47    |2026-12-05 14:09:04|2026-12-05 14:09:04.641|
-|2047  |Marrakech |DELIVERED|ORD-0000429|380.5     |2026-12-05 14:09:04|2026-12-05 14:09:04.764|
-|2048  |Casablanca|DELIVERED|ORD-0000410|344.69    |2026-12-05 14:09:04|2026-12-05 14:09:04.819|
-|2049  |Casablanca|DELIVERED|ORD-0001592|103.47    |2026-12-05 14:09:04|2026-12-05 14:09:04.845|
-|2050  |Casablanca|CREATED  |ORD-0001597|105.32    |2026-12-05 14:09:04|2026-12-05 14:09:04.946|
-|2051  |Casablanca|CREATED  |ORD-0001597|105.32    |2026-12-05 14:09:04|2026-12-05 14:09:04.946|
-|2052  |Casablanca|DELIVERED|ORD-0001577|169.41    |2026-12-05 14:09:05|2026-12-05 14:09:05.096|
-|2053  |Casablanca|CREATED  |ORD-0001598|151.33    |2026-12-05 14:09:05|2026-12-05 14:09:05.25 |
-|2054  |Casablanca|CREATED  |ORD-0000443|139.9     |2026-12-05 14:09:05|2026-12-05 14:09:05.267|
-|2055  |Casablanca|PICKED_UP|ORD-0000434|203.98    |2026-12-05 14:09:05|2026-12-05 14:09:05.467|
-|2056  |Casablanca|CANCELLED|ORD-0001565|232.43    |2026-12-05 14:09:05|2026-12-05 14:09:05.5  |
-|2057  |Casablanca|CANCELLED|ORD-0001565|232.43    |2026-12-05 14:09:05|2026-12-05 14:09:05.5  |
-|2058  |Casablanca|DELIVERED|ORD-0000434|203.98    |2026-12-05 14:09:05|2026-12-05 14:09:05.568|
-|2059  |Rabat     |CANCELLED|ORD-0000432|268.14    |2026-12-05 14:09:05|2026-12-05 14:09:05.721|
-|2060  |Rabat     |PICKED_UP|ORD-0001585|207.6     |2026-12-05 14:09:05|2026-12-05 14:09:05.801|
-|2061  |Casablanca|CREATED  |ORD-0001600|354.75    |2026-12-05 14:09:05|2026-12-05 14:09:05.851|
-|2062  |Casablanca|PICKED_UP|ORD-0001597|105.32    |2026-12-05 14:04:16|2026-12-05 14:09:06.007|
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-only showing top 20 rows
-
-[Stage 14:===================>                                      (1 + 2) / 3][Stage 14:============>     (2 + 1) / 3][Stage 15:>                 (0 + 2) / 3]                                                                                -------------------------------------------
-Batch: 4
--------------------------------------------
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-|offset|city      |status   |order_id   |amount_mad|event_time         |kafka_timestamp        |
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-|2724  |Marrakech |DELIVERED|ORD-0001054|165.75    |2026-12-05 14:11:02|2026-12-05 14:11:02.83 |
-|2725  |Casablanca|CANCELLED|ORD-0001046|153.71    |2026-12-05 14:11:02|2026-12-05 14:11:02.881|
-|2726  |Casablanca|CREATED  |ORD-0001078|77.85     |2026-12-05 14:11:02|2026-12-05 14:11:02.931|
-|2727  |Casablanca|CANCELLED|ORD-0001070|365.64    |2026-12-05 14:11:03|2026-12-05 14:11:03.287|
-|2728  |Marrakech |PICKED_UP|ORD-0001052|409.1     |2026-12-05 14:11:03|2026-12-05 14:11:03.644|
-|2729  |Casablanca|CANCELLED|ORD-0001078|77.85     |2026-12-05 14:11:03|2026-12-05 14:11:03.746|
-|2730  |Rabat     |CREATED  |ORD-0001086|385.38    |2026-12-05 14:11:03|2026-12-05 14:11:03.967|
-|2731  |Rabat     |CREATED  |ORD-0001088|304.85    |2026-12-05 14:11:04|2026-12-05 14:11:04.392|
-|2732  |Rabat     |CREATED  |ORD-0001088|304.85    |2026-12-05 14:11:04|2026-12-05 14:11:04.392|
-|2733  |Casablanca|CREATED  |ORD-0001089|263.83    |2026-12-05 14:11:04|2026-12-05 14:11:04.442|
-|2734  |Rabat     |CANCELLED|ORD-0001088|304.85    |2026-12-05 14:11:04|2026-12-05 14:11:04.745|
-|2735  |Rabat     |PICKED_UP|ORD-0001086|385.38    |2026-12-05 14:11:04|2026-12-05 14:11:04.846|
-|2736  |Marrakech |CANCELLED|ORD-0001052|409.1     |2026-12-05 14:11:05|2026-12-05 14:11:05.206|
-|2737  |Tanger    |CREATED  |ORD-0001094|239.71    |2026-12-05 14:11:05|2026-12-05 14:11:05.257|
-|2738  |Casablanca|CREATED  |ORD-0001095|343.83    |2026-12-05 14:11:05|2026-12-05 14:11:05.314|
-|2739  |Rabat     |CREATED  |ORD-0001096|280.45    |2026-12-05 14:11:05|2026-12-05 14:11:05.368|
-|2740  |Rabat     |DELIVERED|ORD-0001086|385.38    |2026-12-05 14:11:05|2026-12-05 14:11:05.468|
-|2741  |Casablanca|PICKED_UP|ORD-0001075|126.35    |2026-12-05 14:11:05|2026-12-05 14:11:05.52 |
-|2742  |Marrakech |CREATED  |ORD-0001097|173.93    |2026-12-05 14:11:05|2026-12-05 14:11:05.927|
-|2743  |Marrakech |CREATED  |ORD-0001099|255.55    |2026-12-05 14:11:06|2026-12-05 14:11:06.094|
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-only showing top 20 rows
-
-[Stage 18:===================>                                      (1 + 2) / 3][Stage 18:======================================>                   (2 + 1) / 3][Stage 17:>                                                         (0 + 4) / 8][Stage 17:>                 (0 + 4) / 8][Stage 19:>                 (0 + 0) / 8][Stage 17:====>             (2 + 4) / 8][Stage 19:>                 (0 + 0) / 8][Stage 17:=============>    (6 + 2) / 8][Stage 19:>                 (0 + 2) / 8]                                                                                -------------------------------------------
-Batch: 2
--------------------------------------------
-+----------+---------+-------------+
-|city      |status   |nb_evenements|
-+----------+---------+-------------+
-|Tanger    |DELIVERED|295          |
-|Marrakech |CANCELLED|108          |
-|Casablanca|CANCELLED|304          |
-|Casablanca|PICKED_UP|659          |
-|Marrakech |CREATED  |421          |
-|Casablanca|DELIVERED|569          |
-|Rabat     |DELIVERED|315          |
-|Casablanca|CREATED  |897          |
-|Marrakech |PICKED_UP|348          |
-|Tanger    |CANCELLED|123          |
-|Tanger    |PICKED_UP|315          |
-|Marrakech |DELIVERED|312          |
-|Rabat     |CANCELLED|114          |
-|Rabat     |CREATED  |443          |
-|Tanger    |CREATED  |416          |
-|Rabat     |PICKED_UP|356          |
-+----------+---------+-------------+
-
-[Stage 19:===========================================>              (6 + 2) / 8][Stage 19:==================================================>       (7 + 1) / 8]                                                                                -------------------------------------------
-Batch: 2
--------------------------------------------
-+-------------------+-------------------+----------+------------+---------+
-|debut              |fin                |city      |nb_commandes|ca_mad   |
-+-------------------+-------------------+----------+------------+---------+
-|2026-12-05 14:00:00|2026-12-05 14:10:00|Marrakech |1153        |268186.66|
-|2026-12-05 13:50:00|2026-12-05 14:00:00|Casablanca|52          |11394.27 |
-|2026-12-05 14:00:00|2026-12-05 14:10:00|Tanger    |1122        |241313.59|
-|2026-12-05 13:50:00|2026-12-05 14:00:00|Tanger    |27          |4890.93  |
-|2026-12-05 13:50:00|2026-12-05 14:00:00|Rabat     |34          |7116.95  |
-|2026-12-05 14:00:00|2026-12-05 14:10:00|Rabat     |1194        |276063.05|
-|2026-12-05 13:50:00|2026-12-05 14:00:00|Marrakech |36          |9529.74  |
-|2026-12-05 14:00:00|2026-12-05 14:10:00|Casablanca|2378        |529129.61|
-+-------------------+-------------------+----------+------------+---------+
-
--------------------------------------------
-Batch: 5
--------------------------------------------
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-|offset|city      |status   |order_id   |amount_mad|event_time         |kafka_timestamp        |
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-|3405  |Rabat     |DELIVERED|ORD-0001789|77.02     |2026-12-05 14:13:13|2026-12-05 14:13:13.515|
-|3406  |Tanger    |CANCELLED|ORD-0001790|303.97    |2026-12-05 14:13:14|2026-12-05 14:13:14.186|
-|3407  |Marrakech |CREATED  |ORD-0001798|413.66    |2026-12-05 14:13:14|2026-12-05 14:13:14.388|
-|3408  |Casablanca|CREATED  |ORD-0001799|186.09    |2026-12-05 14:13:14|2026-12-05 14:13:14.438|
-|3409  |Casablanca|DELIVERED|ORD-0001769|332.01    |2026-12-05 14:13:14|2026-12-05 14:13:14.489|
-|3410  |Rabat     |DELIVERED|ORD-0001767|150.19    |2026-12-05 14:13:14|2026-12-05 14:13:14.893|
-|3411  |Marrakech |CREATED  |ORD-0001805|202.16    |2026-12-05 14:13:15|2026-12-05 14:13:15.1  |
-|3412  |Marrakech |CREATED  |ORD-0001806|89.71     |2026-12-05 14:13:15|2026-12-05 14:13:15.25 |
-|3413  |Marrakech |PICKED_UP|ORD-0001806|89.71     |2026-12-05 14:13:15|2026-12-05 14:13:15.304|
-|3414  |Marrakech |CREATED  |ORD-0001808|318.03    |2026-12-05 14:13:15|2026-12-05 14:13:15.824|
-|3415  |Casablanca|PICKED_UP|ORD-0001793|256.41    |2026-12-05 14:13:16|2026-12-05 14:13:16.336|
-|3416  |Marrakech |CREATED  |ORD-0001811|168.62    |2026-12-05 14:13:16|2026-12-05 14:13:16.386|
-|3417  |Marrakech |PICKED_UP|ORD-0001798|413.66    |2026-12-05 14:13:16|2026-12-05 14:13:16.438|
-|3418  |Casablanca|DELIVERED|ORD-0001793|256.41    |2026-12-05 14:13:16|2026-12-05 14:13:16.488|
-|3419  |Casablanca|CREATED  |ORD-0001812|221.4     |2026-12-05 14:13:16|2026-12-05 14:13:16.639|
-|3420  |Marrakech |DELIVERED|ORD-0001798|413.66    |2026-12-05 14:13:16|2026-12-05 14:13:16.7  |
-|3421  |Marrakech |PICKED_UP|ORD-0001808|318.03    |2026-12-05 14:13:17|2026-12-05 14:13:17.047|
-|3422  |Casablanca|PICKED_UP|ORD-0001812|221.4     |2026-12-05 14:13:17|2026-12-05 14:13:17.1  |
-|3423  |Casablanca|PICKED_UP|ORD-0001812|221.4     |2026-12-05 14:13:17|2026-12-05 14:13:17.112|
-|3424  |Tanger    |DELIVERED|ORD-0001785|163.18    |2026-12-05 14:13:17|2026-12-05 14:13:17.205|
-+------+----------+---------+-----------+----------+-------------------+-----------------------+
-only showing top 20 rows
-
-
-------------------------------------------------------------------------------
-BILAN DES REQUÊTES
-------------------------------------------------------------------------------
-q5_raw_console           batch=5 input=1999 processed=2961.4814814814813
-q5_bronze_raw            batch=6 input=1999 processed=1595.3711093375898
-q5_counts_city_status    batch=2 input=1998 processed=455.12528473804105
-q5_window_watermark      batch=2 input=1998 processed=395.64356435643566
-
-------------------------------------------------------------------------------
-VÉRIFICATION DE LA COUCHE BRONZE
-------------------------------------------------------------------------------
-[Stage 22:>                                                         (0 + 4) / 4][Stage 22:==============>                                           (1 + 3) / 4]                                                                                Fichiers texte lus dans s3a://lake/bronze/orders_raw : 13988 lignes
-+--------------------+
-|               value|
-+--------------------+
-|{"order_id": "ORD...|
-|{"order_id": "ORD...|
-|{"order_id": "ORD...|
-|{"order_id": "ORD...|
-|{"order_id": "ORD...|
-+--------------------+
-only showing top 5 rows
-
-[Stage 26:>                                                         (0 + 4) / 4][Stage 26:==============>                                           (1 + 3) / 4]                                                                                [Stage 29:==============>                                           (1 + 3) / 4][Stage 29:=============================>                            (2 + 2) / 4]                                                                                
-Événements présents dans Bronze avec plus de 10 min de retard
-par rapport au maximum observé (2026-12-05 14:18:03) : 4155
-Ces événements sont ignorés par q5_window mais restent
-dans la couche Bronze (rejouables en batch) :
-[Stage 32:>                                                         (0 + 4) / 4][Stage 32:==============>                                           (1 + 3) / 4]                                                                                +-----------+----------+---------+-------------------+----------+
-|order_id   |city      |status   |event_time         |retard_min|
-+-----------+----------+---------+-------------------+----------+
-|ORD-0000193|Rabat     |DELIVERED|2026-12-05 13:50:01|28.0      |
-|ORD-0000350|Tanger    |PICKED_UP|2026-12-05 13:50:45|27.3      |
-|ORD-0000491|Casablanca|PICKED_UP|2026-12-05 13:51:06|27.0      |
-|ORD-0000305|Tanger    |CREATED  |2026-12-05 13:51:15|26.8      |
-|ORD-0000429|Marrakech |CREATED  |2026-12-05 13:51:26|26.6      |
-|ORD-0000569|Rabat     |CREATED  |2026-12-05 13:51:26|26.6      |
-|ORD-0000126|Tanger    |CANCELLED|2026-12-05 13:51:38|26.4      |
-|ORD-0000626|Casablanca|DELIVERED|2026-12-05 13:51:38|26.4      |
-|ORD-0000881|Casablanca|CREATED  |2026-12-05 13:51:56|26.1      |
-|ORD-0000033|Rabat     |DELIVERED|2026-12-05 13:52:02|26.0      |
-+-----------+----------+---------+-------------------+----------+
-only showing top 10 rows
-
-
-==============================================================================
-PARTIE 5 TERMINÉE
-==============================================================================

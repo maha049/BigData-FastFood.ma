@@ -1,279 +1,0 @@
-
-==============================================================================
-PARTIE 3 - SPARK SQL / DATAFRAMES
-==============================================================================
-Fichier commandes  : s3a://lake/bronze/history/orders_history.jsonl
-Fichier restaurants: s3a://lake/referentiel/restaurants.json
-
-Schéma des commandes :
-root
- |-- order_id: string (nullable = true)
- |-- restaurant_id: string (nullable = true)
- |-- customer_id: string (nullable = true)
- |-- city: string (nullable = true)
- |-- status: string (nullable = true)
- |-- amount_mad: double (nullable = true)
- |-- items_count: integer (nullable = true)
- |-- distance_km: double (nullable = true)
- |-- courier_id: string (nullable = true)
- |-- event_time: timestamp (nullable = true)
-
-Schéma des restaurants :
-root
- |-- restaurant_id: string (nullable = true)
- |-- name: string (nullable = true)
- |-- city: string (nullable = true)
- |-- category: string (nullable = true)
- |-- latitude: double (nullable = true)
- |-- longitude: double (nullable = true)
-
-[Stage 0:>                                                          (0 + 4) / 4]                                                                                Lignes commandes   : 149176
-Lignes restaurants : 200
-[Stage 6:>                                                          (0 + 4) / 4][Stage 6:==============>                                            (1 + 3) / 4][Stage 6:=============================>                             (2 + 2) / 4][Stage 6:============================================>              (3 + 1) / 4]                                                                                Commandes DELIVERED : 45018
-
-------------------------------------------------------------------------------
-2a. CA PAR VILLE - API DATAFRAME
-------------------------------------------------------------------------------
-[Stage 10:>                                                         (0 + 4) / 4][Stage 10:=============================>                            (2 + 2) / 4]                                                                                +----------+----------+------------+
-|city      |ca_mad    |nb_commandes|
-+----------+----------+------------+
-|Casablanca|4085430.04|18017       |
-|Marrakech |2054178.97|9060        |
-|Tanger    |2046944.8 |8967        |
-|Rabat     |2040312.27|8974        |
-+----------+----------+------------+
-
-
-------------------------------------------------------------------------------
-2b. CA PAR VILLE - SPARK SQL
-------------------------------------------------------------------------------
-+----------+----------+------------+
-|city      |ca_mad    |nb_commandes|
-+----------+----------+------------+
-|Casablanca|4085430.04|18017       |
-|Marrakech |2054178.97|9060        |
-|Tanger    |2046944.8 |8967        |
-|Rabat     |2040312.27|8974        |
-+----------+----------+------------+
-
-
-------------------------------------------------------------------------------
-3. CA PAR CATÉGORIE ET PAR VILLE
-------------------------------------------------------------------------------
-[Stage 17:>                                                         (0 + 4) / 4][Stage 17:==============>                                           (1 + 3) / 4][Stage 17:===========================================>              (3 + 1) / 4][Stage 18:>                                                         (0 + 4) / 4][Stage 18:==============>                                           (1 + 3) / 4][Stage 18:===========================================>              (3 + 1) / 4][Stage 19:=============================>                            (2 + 2) / 4]                                                                                +----------+---------+---------+------------+
-|city      |category |ca_mad   |nb_commandes|
-+----------+---------+---------+------------+
-|Casablanca|pizza    |758970.43|3352        |
-|Casablanca|marocain |578803.54|2545        |
-|Casablanca|poulet   |566396.65|2467        |
-|Casablanca|asiatique|554716.59|2457        |
-|Casablanca|tacos    |505167.36|2213        |
-|Casablanca|salade   |410586.5 |1821        |
-|Casablanca|burger   |406008.32|1804        |
-|Casablanca|sushi    |304780.65|1358        |
-|Marrakech |poulet   |318363.52|1415        |
-|Marrakech |asiatique|309009.78|1342        |
-|Marrakech |sushi    |298395.4 |1309        |
-|Marrakech |burger   |261930.97|1137        |
-|Marrakech |salade   |255378.76|1096        |
-|Marrakech |marocain |216849.19|963         |
-|Marrakech |tacos    |203742.74|913         |
-|Marrakech |pizza    |190508.61|885         |
-|Rabat     |marocain |513162.61|2254        |
-|Rabat     |salade   |411762.58|1804        |
-|Rabat     |sushi    |251589.86|1096        |
-|Rabat     |burger   |243673.7 |1084        |
-|Rabat     |poulet   |208837.44|919         |
-|Rabat     |tacos    |194147.74|872         |
-|Rabat     |asiatique|112248.82|473         |
-|Rabat     |pizza    |104889.52|472         |
-|Tanger    |tacos    |415491.81|1793        |
-|Tanger    |poulet   |359333.03|1610        |
-|Tanger    |pizza    |316177.15|1387        |
-|Tanger    |asiatique|253251.36|1122        |
-|Tanger    |burger   |250416.98|1080        |
-|Tanger    |salade   |248495.07|1090        |
-|Tanger    |sushi    |203779.4 |885         |
-+----------+---------+---------+------------+
-
-[Stage 22:>                                                         (0 + 4) / 4][Stage 22:===========================================>              (3 + 1) / 4]                                                                                [Stage 31:===========================================>              (3 + 1) / 4]                                                                                
-------------------------------------------------------------------------------
-4. UDF vs WHEN/OTHERWISE
-------------------------------------------------------------------------------
-Répartition (UDF) :
-  court        5966
-  long        26963
-  moyen       12089
-
-Répartition (when/otherwise) :
-  court        5966
-  long        26963
-  moyen       12089
-
-Temps UDF Python        : 0.992 s (meilleur sur 3)
-Temps when/otherwise    : 0.688 s (meilleur sur 3)
-Accélération            : x1.44
-
-------------------------------------------------------------------------------
-5. ÉCRITURE PARQUET SILVER (partitionné par city)
-------------------------------------------------------------------------------
-Destination : s3a://lake/silver/orders_history
-[Stage 40:>                                                         (0 + 4) / 4][Stage 40:==============>                                           (1 + 3) / 4][Stage 40:=============================>                            (2 + 2) / 4]                                                                                Écriture terminée.
-[Stage 42:>                                                         (0 + 4) / 4]                                                                                Lignes relues depuis Silver : 149176
-Partitions (villes) :
-[Stage 45:>                                                         (0 + 4) / 4]                                                                                +----------+
-|city      |
-+----------+
-|Casablanca|
-|Marrakech |
-|Rabat     |
-|Tanger    |
-+----------+
-
-
-------------------------------------------------------------------------------
-6. EXPLAIN(TRUE) DE LA JOINTURE
-------------------------------------------------------------------------------
-== Parsed Logical Plan ==
-'Filter ('status = DELIVERED)
-+- Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#20, restaurant_name#967, resto_city#959, category#35, resto_lat#974, resto_lon#981]
-   +- Join LeftOuter, (restaurant_id#1 = restaurant_id#32)
-      :- Project [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, to_timestamp(event_time#9, Some(yyyy-MM-dd'T'HH:mm:ss'Z'), TimestampType, Some(UTC), false) AS event_time#20]
-      :  +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json
-      +- Project [restaurant_id#32, restaurant_name#967, resto_city#959, category#35, resto_lat#974, longitude#37 AS resto_lon#981]
-         +- Project [restaurant_id#32, restaurant_name#967, resto_city#959, category#35, latitude#36 AS resto_lat#974, longitude#37]
-            +- Project [restaurant_id#32, name#33 AS restaurant_name#967, resto_city#959, category#35, latitude#36, longitude#37]
-               +- Project [restaurant_id#32, name#33, city#34 AS resto_city#959, category#35, latitude#36, longitude#37]
-                  +- Relation [restaurant_id#32,name#33,city#34,category#35,latitude#36,longitude#37] json
-
-== Analyzed Logical Plan ==
-restaurant_id: string, order_id: string, customer_id: string, city: string, status: string, amount_mad: double, items_count: int, distance_km: double, courier_id: string, event_time: timestamp, restaurant_name: string, resto_city: string, category: string, resto_lat: double, resto_lon: double
-Filter (status#4 = DELIVERED)
-+- Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#20, restaurant_name#967, resto_city#959, category#35, resto_lat#974, resto_lon#981]
-   +- Join LeftOuter, (restaurant_id#1 = restaurant_id#32)
-      :- Project [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, to_timestamp(event_time#9, Some(yyyy-MM-dd'T'HH:mm:ss'Z'), TimestampType, Some(UTC), false) AS event_time#20]
-      :  +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json
-      +- Project [restaurant_id#32, restaurant_name#967, resto_city#959, category#35, resto_lat#974, longitude#37 AS resto_lon#981]
-         +- Project [restaurant_id#32, restaurant_name#967, resto_city#959, category#35, latitude#36 AS resto_lat#974, longitude#37]
-            +- Project [restaurant_id#32, name#33 AS restaurant_name#967, resto_city#959, category#35, latitude#36, longitude#37]
-               +- Project [restaurant_id#32, name#33, city#34 AS resto_city#959, category#35, latitude#36, longitude#37]
-                  +- Relation [restaurant_id#32,name#33,city#34,category#35,latitude#36,longitude#37] json
-
-== Optimized Logical Plan ==
-InMemoryRelation [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#20, restaurant_name#967, resto_city#959, category#35, resto_lat#974, resto_lon#981], StorageLevel(disk, memory, deserialized, 1 replicas)
-   +- AdaptiveSparkPlan isFinalPlan=false
-      +- Filter (isnotnull(status#4) AND (status#4 = DELIVERED))
-         +- InMemoryTableScan [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#20, restaurant_name#967, resto_city#959, category#35, resto_lat#974, resto_lon#981], [isnotnull(status#4), (status#4 = DELIVERED)]
-               +- InMemoryRelation [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#20, restaurant_name#967, resto_city#959, category#35, resto_lat#974, resto_lon#981], StorageLevel(disk, memory, deserialized, 1 replicas)
-                     +- AdaptiveSparkPlan isFinalPlan=false
-                        +- Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#20, restaurant_name#967, resto_city#959, category#35, resto_lat#974, resto_lon#981]
-                           +- BroadcastHashJoin [restaurant_id#1], [restaurant_id#32], LeftOuter, BuildRight, false
-                              :- Project [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, gettimestamp(event_time#9, yyyy-MM-dd'T'HH:mm:ss'Z', TimestampType, Some(UTC), false) AS event_time#20]
-                              :  +- FileScan json [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_m...
-                              +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=309]
-                                 +- Project [restaurant_id#32, name#33 AS restaurant_name#967, city#34 AS resto_city#959, category#35, latitude#36 AS resto_lat#974, longitude#37 AS resto_lon#981]
-                                    +- Filter isnotnull(restaurant_id#32)
-                                       +- FileScan json [restaurant_id#32,name#33,city#34,category#35,latitude#36,longitude#37] Batched: false, DataFilters: [isnotnull(restaurant_id#32)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/referentiel/restaurants.json], PartitionFilters: [], PushedFilters: [IsNotNull(restaurant_id)], ReadSchema: struct<restaurant_id:string,name:string,city:string,category:string,latitude:double,longitude:dou...
-
-== Physical Plan ==
-AdaptiveSparkPlan isFinalPlan=false
-+- InMemoryTableScan [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#20, restaurant_name#967, resto_city#959, category#35, resto_lat#974, resto_lon#981]
-      +- InMemoryRelation [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#20, restaurant_name#967, resto_city#959, category#35, resto_lat#974, resto_lon#981], StorageLevel(disk, memory, deserialized, 1 replicas)
-            +- AdaptiveSparkPlan isFinalPlan=false
-               +- Filter (isnotnull(status#4) AND (status#4 = DELIVERED))
-                  +- InMemoryTableScan [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#20, restaurant_name#967, resto_city#959, category#35, resto_lat#974, resto_lon#981], [isnotnull(status#4), (status#4 = DELIVERED)]
-                        +- InMemoryRelation [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#20, restaurant_name#967, resto_city#959, category#35, resto_lat#974, resto_lon#981], StorageLevel(disk, memory, deserialized, 1 replicas)
-                              +- AdaptiveSparkPlan isFinalPlan=false
-                                 +- Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#20, restaurant_name#967, resto_city#959, category#35, resto_lat#974, resto_lon#981]
-                                    +- BroadcastHashJoin [restaurant_id#1], [restaurant_id#32], LeftOuter, BuildRight, false
-                                       :- Project [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, gettimestamp(event_time#9, yyyy-MM-dd'T'HH:mm:ss'Z', TimestampType, Some(UTC), false) AS event_time#20]
-                                       :  +- FileScan json [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_m...
-                                       +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=309]
-                                          +- Project [restaurant_id#32, name#33 AS restaurant_name#967, city#34 AS resto_city#959, category#35, latitude#36 AS resto_lat#974, longitude#37 AS resto_lon#981]
-                                             +- Filter isnotnull(restaurant_id#32)
-                                                +- FileScan json [restaurant_id#32,name#33,city#34,category#35,latitude#36,longitude#37] Batched: false, DataFilters: [isnotnull(restaurant_id#32)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/referentiel/restaurants.json], PartitionFilters: [], PushedFilters: [IsNotNull(restaurant_id)], ReadSchema: struct<restaurant_id:string,name:string,city:string,category:string,latitude:double,longitude:dou...
-
-
->>> Lecture du plan :
-  - '== Parsed Logical Plan =='      : plan logique non résolu
-  - '== Analyzed Logical Plan =='    : plan logique analysé (types, colonnes)
-  - '== Optimized Logical Plan =='   : plan optimisé par Catalyst
-  - '== Physical Plan =='            : plan physique (jointure réelle)
-  Le référentiel restaurants (200 lignes) est minuscule :
-  Catalyst choisit un BroadcastHashJoin (pas de shuffle de la
-  grande table). Si le seuil de broadcast était dépassé, on
-  obtiendrait un SortMergeJoin (tri + shuffle des deux côtés).
-
-------------------------------------------------------------------------------
-7. BENCHMARK RDD vs DATAFRAME (CA par ville)
-------------------------------------------------------------------------------
-[Stage 48:==============>                                           (1 + 3) / 4]                                                                                [Stage 57:>                                                         (0 + 4) / 4][Stage 57:==============>                                           (1 + 3) / 4][Stage 57:=============================>                            (2 + 2) / 4][Stage 57:===========================================>              (3 + 1) / 4]                                                                                [Stage 59:>                                                         (0 + 4) / 4][Stage 59:==============>                                           (1 + 3) / 4]                                                                                [Stage 61:=============================>                            (2 + 2) / 4]                                                                                DataFrame : 0.670 s (meilleur sur 3)
-RDD       : 1.039 s (meilleur sur 3)
-Rapport RDD/DataFrame : x1.55
-
-Note : le DataFrame bénéficie de Catalyst (optimisation du plan)
-et de Tungsten (codegen, format binaire). Le RDD Python paie la
-sérialisation Py4J et l'exécution de lambdas Python par ligne.
-
-Temps total Partie 3 : 83.46 s
-[avertissement] écriture Gold impossible : An error occurred while calling o409.saveAsTextFile.
-: org.apache.hadoop.mapred.FileAlreadyExistsException: Output directory s3a://lake/gold/partie3_explain already exists
-	at org.apache.hadoop.mapred.FileOutputFormat.checkOutputSpecs(FileOutputFormat.java:131)
-	at org.apache.spark.internal.io.HadoopMapRedWriteConfigUtil.assertConf(SparkHadoopWriter.scala:299)
-	at org.apache.spark.internal.io.SparkHadoopWriter$.write(SparkHadoopWriter.scala:71)
-	at org.apache.spark.rdd.PairRDDFunctions.$anonfun$saveAsHadoopDataset$1(PairRDDFunctions.scala:1091)
-	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
-	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
-	at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
-	at org.apache.spark.rdd.PairRDDFunctions.saveAsHadoopDataset(PairRDDFunctions.scala:1089)
-	at org.apache.spark.rdd.PairRDDFunctions.$anonfun$saveAsHadoopFile$4(PairRDDFunctions.scala:1062)
-	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
-	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
-	at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
-	at org.apache.spark.rdd.PairRDDFunctions.saveAsHadoopFile(PairRDDFunctions.scala:1027)
-	at org.apache.spark.rdd.PairRDDFunctions.$anonfun$saveAsHadoopFile$3(PairRDDFunctions.scala:1009)
-	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
-	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
-	at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
-	at org.apache.spark.rdd.PairRDDFunctions.saveAsHadoopFile(PairRDDFunctions.scala:1008)
-	at org.apache.spark.rdd.PairRDDFunctions.$anonfun$saveAsHadoopFile$2(PairRDDFunctions.scala:965)
-	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
-	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
-	at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
-	at org.apache.spark.rdd.PairRDDFunctions.saveAsHadoopFile(PairRDDFunctions.scala:963)
-	at org.apache.spark.rdd.RDD.$anonfun$saveAsTextFile$2(RDD.scala:1623)
-	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
-	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
-	at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
-	at org.apache.spark.rdd.RDD.saveAsTextFile(RDD.scala:1623)
-	at org.apache.spark.rdd.RDD.$anonfun$saveAsTextFile$1(RDD.scala:1609)
-	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
-	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
-	at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
-	at org.apache.spark.rdd.RDD.saveAsTextFile(RDD.scala:1609)
-	at org.apache.spark.api.java.JavaRDDLike.saveAsTextFile(JavaRDDLike.scala:564)
-	at org.apache.spark.api.java.JavaRDDLike.saveAsTextFile$(JavaRDDLike.scala:563)
-	at org.apache.spark.api.java.AbstractJavaRDDLike.saveAsTextFile(JavaRDDLike.scala:45)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
-	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
-	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
-	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
-	at py4j.Gateway.invoke(Gateway.java:282)
-	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
-	at py4j.commands.CallCommand.execute(CallCommand.java:79)
-	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
-	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
-	at java.base/java.lang.Thread.run(Unknown Source)
-
-
-==============================================================================
-PARTIE 3 TERMINÉE
-==============================================================================
