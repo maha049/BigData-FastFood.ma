@@ -1,0 +1,12 @@
+$ kafka-consumer-groups.sh --bootstrap-server kafka:29092 \
+      --describe --group verif
+
+Consumer group 'verif' has no active members.
+
+GROUP  TOPIC  PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG    CONSUMER-ID  HOST  CLIENT-ID
+verif  orders 0          100             22571           22471  -            -     -
+verif  orders 1          0               22232           22232  -            -     -
+verif  orders 2          0               23017           23017  -            -     -
+
+# Aucun groupe Spark : Structured Streaming stocke ses offsets
+# dans le checkpoint MinIO, pas dans Kafka.

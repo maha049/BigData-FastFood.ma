@@ -1,0 +1,113 @@
+
+==============================================================================
+PARTIE 2 - SPARKCORE / RDD
+==============================================================================
+Fichier d'entrée : s3a://lake/bronze/history/orders_history.jsonl
+[Stage 0:>                                                          (0 + 2) / 2][Stage 0:=============================>                             (1 + 1) / 2]                                                                                Événements lus            : 149176
+[Stage 1:>                                                          (0 + 2) / 2]                                                                                Commandes DELIVERED       : 45018
+[Stage 11:>                                                         (0 + 2) / 2]                                                                                
+------------------------------------------------------------------------------
+CHIFFRE D'AFFAIRES ET PANIER MOYEN PAR VILLE
+------------------------------------------------------------------------------
+Ville                 CA (MAD)    Panier moyen (MAD)
+----------------------------------------------------
+Casablanca          4085430.04                226.75
+Marrakech           2054178.97                226.73
+Tanger              2046944.80                228.28
+Rabat               2040312.27                227.36
+
+------------------------------------------------------------------------------
+TOP 5 DES RESTAURANTS (commandes livrées)
+------------------------------------------------------------------------------
+  1. R-155           269 commandes livrées
+  2. R-137           262 commandes livrées
+  3. R-076           255 commandes livrées
+  4. R-154           254 commandes livrées
+  5. R-140           254 commandes livrées
+
+------------------------------------------------------------------------------
+LINEAGE (toDebugString)
+------------------------------------------------------------------------------
+(2) PythonRDD[4] at RDD at PythonRDD.scala:53 [Memory Serialized 1x Replicated]
+ |       CachedPartitions: 2; MemorySize: 2.2 MiB; DiskSize: 0.0 B
+ |  PythonRDD[2] at RDD at PythonRDD.scala:53 [Memory Serialized 1x Replicated]
+ |      CachedPartitions: 2; MemorySize: 4.1 MiB; DiskSize: 0.0 B
+ |  s3a://lake/bronze/history/orders_history.jsonl MapPartitionsRDD[1] at textFile at <unknown>:0 [Memory Serialized 1x Replicated]
+ |  s3a://lake/bronze/history/orders_history.jsonl HadoopRDD[0] at textFile at <unknown>:0 [Memory Serialized 1x Replicated]
+
+------------------------------------------------------------------------------
+TRANSFORMATIONS (lazy) VS ACTIONS
+------------------------------------------------------------------------------
+Transformations (paresseuses, construisent le DAG) :
+  - textFile, map(parse_line), filter(is_delivered),
+    map(city_amount), reduceByKey, aggregateByKey, sortBy
+Actions (déclenchent l'exécution) :
+  - count(), collect(), takeOrdered()
+
+Le shuffle est provoqué par reduceByKey / aggregateByKey :
+  les paires (clé=ville) doivent être regroupées sur les mêmes
+  partitions -> échange réseau, puis agrégation locale + globale
+  (combineByKey : map-side combine puis reduce-side).
+
+Temps total Partie 2 (RDD) : 26.04 s
+[avertissement] écriture Gold impossible : An error occurred while calling o210.saveAsTextFile.
+: org.apache.hadoop.mapred.FileAlreadyExistsException: Output directory s3a://lake/gold/partie2_rapport already exists
+	at org.apache.hadoop.mapred.FileOutputFormat.checkOutputSpecs(FileOutputFormat.java:131)
+	at org.apache.spark.internal.io.HadoopMapRedWriteConfigUtil.assertConf(SparkHadoopWriter.scala:299)
+	at org.apache.spark.internal.io.SparkHadoopWriter$.write(SparkHadoopWriter.scala:71)
+	at org.apache.spark.rdd.PairRDDFunctions.$anonfun$saveAsHadoopDataset$1(PairRDDFunctions.scala:1091)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
+	at org.apache.spark.rdd.PairRDDFunctions.saveAsHadoopDataset(PairRDDFunctions.scala:1089)
+	at org.apache.spark.rdd.PairRDDFunctions.$anonfun$saveAsHadoopFile$4(PairRDDFunctions.scala:1062)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
+	at org.apache.spark.rdd.PairRDDFunctions.saveAsHadoopFile(PairRDDFunctions.scala:1027)
+	at org.apache.spark.rdd.PairRDDFunctions.$anonfun$saveAsHadoopFile$3(PairRDDFunctions.scala:1009)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
+	at org.apache.spark.rdd.PairRDDFunctions.saveAsHadoopFile(PairRDDFunctions.scala:1008)
+	at org.apache.spark.rdd.PairRDDFunctions.$anonfun$saveAsHadoopFile$2(PairRDDFunctions.scala:965)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
+	at org.apache.spark.rdd.PairRDDFunctions.saveAsHadoopFile(PairRDDFunctions.scala:963)
+	at org.apache.spark.rdd.RDD.$anonfun$saveAsTextFile$2(RDD.scala:1623)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
+	at org.apache.spark.rdd.RDD.saveAsTextFile(RDD.scala:1623)
+	at org.apache.spark.rdd.RDD.$anonfun$saveAsTextFile$1(RDD.scala:1609)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
+	at org.apache.spark.rdd.RDD.saveAsTextFile(RDD.scala:1609)
+	at org.apache.spark.api.java.JavaRDDLike.saveAsTextFile(JavaRDDLike.scala:564)
+	at org.apache.spark.api.java.JavaRDDLike.saveAsTextFile$(JavaRDDLike.scala:563)
+	at org.apache.spark.api.java.AbstractJavaRDDLike.saveAsTextFile(JavaRDDLike.scala:45)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+
+==============================================================================
+PARTIE 2 TERMINÉE
+==============================================================================

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Données générées (volumineuses)
+data/orders_history.jsonl
+data/_test.jsonl
+data/*.parquet
+
+# Sorties Spark / checkpoints
+spark-events/
+checkpoints/
+metastore_db/
+derby.log
+
+# Notebooks
+notebooks/.ipynb_checkpoints/
+
+# Environnements
+.env
+.venv/
+venv/
+
+# Logs : conservés comme preuves (moins de 1 Mo au total)
+!docs/logs/*.log
+!docs/logs/.gitkeep
+
+# Sauvegardes locales du rapport (non livrées)
+docs/RAPPORT - *.pdf
+docs/RAPPORT-word.docx
+
+# Supports de cours et TP (hors livrable)
+cours-tps/
+tp4/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,55 @@
+
+==============================================================================
+PARTIE 6 - COMPTAGE AVANT / APRES REDEMARRAGE
+==============================================================================
+Silver  : s3a://lake/silver/orders_clean
+Reprise : batch 15 (premier batch du cycle 2)
+[Stage 0:>                                                          (0 + 0) / 1][Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                         (0 + 4) / 21][Stage 1:==>                                                       (1 + 4) / 21][Stage 1:=====>                                                    (2 + 4) / 21][Stage 1:===========>                                              (4 + 4) / 21][Stage 1:=============>                                            (5 + 5) / 21][Stage 1:================>                                         (6 + 4) / 21][Stage 1:===================>                                      (7 + 4) / 21][Stage 1:======================>                                   (8 + 4) / 21][Stage 1:========================>                                 (9 + 4) / 21][Stage 1:===========================>                             (10 + 4) / 21][Stage 1:=============================>                           (11 + 5) / 21][Stage 1:===================================>                     (13 + 4) / 21][Stage 1:======================================>                  (14 + 4) / 21][Stage 1:========================================>                (15 + 4) / 21][Stage 1:===========================================>             (16 + 4) / 21][Stage 1:==============================================>          (17 + 4) / 21][Stage 1:===================================================>     (19 + 2) / 21][Stage 1:======================================================>  (20 + 1) / 21][Stage 3:>                                                          (0 + 1) / 1]                                                                                
+Lignes Silver par batch (fichiers Parquet ecrits) :
+  batch  0 :   1970 lignes
+  batch  1 :   1617 lignes
+  batch  2 :    884 lignes
+  batch  3 :     51 lignes
+  batch  4 :    742 lignes
+  batch  5 :   1956 lignes
+  batch  6 :   1746 lignes
+  batch  7 :    107 lignes
+  batch  8 :      1 lignes
+  batch 10 :      1 lignes
+  batch 11 :    785 lignes
+  batch 12 :   1947 lignes
+  batch 13 :   1934 lignes
+  batch 14 :   1933 lignes
+  batch 15 :   1956 lignes  <- reprise
+  batch 16 :   1934 lignes
+  batch 17 :   1951 lignes
+  batch 18 :   1949 lignes
+  batch 19 :   1953 lignes
+  batch 20 :   1949 lignes
+  batch 21 :    170 lignes
+  batch 23 :     11 lignes
+  batch 24 :     12 lignes
+  batch 25 :      5 lignes
+  batch 26 :      5 lignes
+  batch 27 :      1 lignes
+  batch 31 :      9 lignes
+  batch 32 :      1 lignes
+  batch 33 :     18 lignes
+
+--------------------------------------------------------------
+AVANT redemarrage (batches 0..14) :  15674 lignes
+APRES redemarrage (batches 15..34)  :  11924 lignes
+TOTAL relu dans Silver                      :  27598 lignes
+Somme avant + apres                         :  27598 lignes
+--------------------------------------------------------------
+
+Offsets de fin de batch (checkpoint) :
+  offsets/14 (fin cycle 1) : p0=9985, p1=9777, p2=10216
+  offsets/15 (fin 1er batch cycle 2) : p0=10651, p1=10428, p2=10897
+
+Evenements consommes par le 1er batch du cycle 2 : 1998
+  -> les offsets repartent de la fin du cycle 1, sans saut.
+
+==============================================================================
+FIN DU COMPTAGE
+==============================================================================

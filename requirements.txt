@@ -1,0 +1,7 @@
+# Dépendances Python du générateur (hôte / conteneur Jupyter)
+kafka-python>=2.0.2
+boto3>=1.34.0
+
+# Export du rapport Markdown vers PDF (hôte uniquement)
+markdown>=3.5
+xhtml2pdf>=0.2.16

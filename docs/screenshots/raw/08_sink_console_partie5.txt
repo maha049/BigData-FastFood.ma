@@ -1,0 +1,65 @@
+Batch: 0
++----------+---------+-------------+
+|city      |status   |nb_evenements|
++----------+---------+-------------+
+|Tanger    |DELIVERED|94           |
+|Marrakech |CANCELLED|33           |
+|Casablanca|CANCELLED|106          |
+|Casablanca|PICKED_UP|218          |
+|Marrakech |CREATED  |143          |
+|Casablanca|DELIVERED|181          |
+|Rabat     |DELIVERED|105          |
+|Casablanca|CREATED  |295          |
+|Marrakech |PICKED_UP|119          |
+|Tanger    |CANCELLED|48           |
+|Tanger    |PICKED_UP|109          |
+|Marrakech |DELIVERED|108          |
+|Rabat     |CANCELLED|33           |
+|Rabat     |CREATED  |144          |
+|Rabat     |PICKED_UP|116          |
+|Tanger    |CREATED  |147          |
++----------+---------+-------------+
+
+Batch: 1
++----------+---------+-------------+
+|city      |status   |nb_evenements|
++----------+---------+-------------+
+|Tanger    |DELIVERED|197          |
+|Marrakech |CANCELLED|75           |
+|Casablanca|CANCELLED|205          |
+|Casablanca|PICKED_UP|444          |
+|Marrakech |CREATED  |273          |
+|Casablanca|DELIVERED|377          |
+|Rabat     |DELIVERED|216          |
+|Casablanca|CREATED  |598          |
+|Marrakech |PICKED_UP|218          |
+|Tanger    |CANCELLED|81           |
+|Tanger    |PICKED_UP|209          |
+|Marrakech |DELIVERED|191          |
+|Rabat     |CANCELLED|79           |
+|Rabat     |CREATED  |305          |
+|Tanger    |CREATED  |284          |
+|Rabat     |PICKED_UP|245          |
++----------+---------+-------------+
+
+Batch: 2
++----------+---------+-------------+
+|city      |status   |nb_evenements|
++----------+---------+-------------+
+|Tanger    |DELIVERED|295          |
+|Marrakech |CANCELLED|108          |
+|Casablanca|CANCELLED|304          |
+|Casablanca|PICKED_UP|659          |
+|Marrakech |CREATED  |421          |
+|Casablanca|DELIVERED|569          |
+|Rabat     |DELIVERED|315          |
+|Casablanca|CREATED  |897          |
+|Marrakech |PICKED_UP|348          |
+|Tanger    |CANCELLED|123          |
+|Tanger    |PICKED_UP|315          |
+|Marrakech |DELIVERED|312          |
+|Rabat     |CANCELLED|114          |
+|Rabat     |CREATED  |443          |
+|Tanger    |CREATED  |416          |
+|Rabat     |PICKED_UP|356          |
++----------+---------+-------------+

@@ -1,0 +1,200 @@
+{"restaurant_id": "R-001", "name": "Le Riad Casablanca #001", "city": "Casablanca", "category": "marocain", "latitude": 33.613942, "longitude": -7.551826}
+{"restaurant_id": "R-002", "name": "Le Camion Burger Tanger #002", "city": "Tanger", "category": "burger", "latitude": 35.838724, "longitude": -5.804024}
+{"restaurant_id": "R-003", "name": "Dragon d'Or Rabat #003", "city": "Rabat", "category": "asiatique", "latitude": 34.013138, "longitude": -6.892019}
+{"restaurant_id": "R-004", "name": "Tacos Avenue Tanger #004", "city": "Tanger", "category": "tacos", "latitude": 35.682865, "longitude": -5.823216}
+{"restaurant_id": "R-005", "name": "Dar Tajine Rabat #005", "city": "Rabat", "category": "marocain", "latitude": 33.952259, "longitude": -6.815379}
+{"restaurant_id": "R-006", "name": "Dar Tajine Marrakech #006", "city": "Marrakech", "category": "marocain", "latitude": 31.694367, "longitude": -7.909173}
+{"restaurant_id": "R-007", "name": "Tacos King Casablanca #007", "city": "Casablanca", "category": "tacos", "latitude": 33.531181, "longitude": -7.556004}
+{"restaurant_id": "R-008", "name": "Le Riad Casablanca #008", "city": "Casablanca", "category": "marocain", "latitude": 33.51427, "longitude": -7.502697}
+{"restaurant_id": "R-009", "name": "Le Mandarin Casablanca #009", "city": "Casablanca", "category": "asiatique", "latitude": 33.618639, "longitude": -7.528301}
+{"restaurant_id": "R-010", "name": "Dar Tajine Casablanca #010", "city": "Casablanca", "category": "marocain", "latitude": 33.508609, "longitude": -7.60359}
+{"restaurant_id": "R-011", "name": "Le Coq Doré Marrakech #011", "city": "Marrakech", "category": "poulet", "latitude": 31.624224, "longitude": -7.935285}
+{"restaurant_id": "R-012", "name": "Tacos de Lyon Tanger #012", "city": "Tanger", "category": "tacos", "latitude": 35.743919, "longitude": -5.866139}
+{"restaurant_id": "R-013", "name": "O'Tacos Marrakech #013", "city": "Marrakech", "category": "tacos", "latitude": 31.580154, "longitude": -7.973843}
+{"restaurant_id": "R-014", "name": "Sakura Casablanca #014", "city": "Casablanca", "category": "sushi", "latitude": 33.522458, "longitude": -7.597274}
+{"restaurant_id": "R-015", "name": "Le Tacosier Marrakech #015", "city": "Marrakech", "category": "tacos", "latitude": 31.678784, "longitude": -7.909907}
+{"restaurant_id": "R-016", "name": "Tacos de Lyon Tanger #016", "city": "Tanger", "category": "tacos", "latitude": 35.783843, "longitude": -5.825882}
+{"restaurant_id": "R-017", "name": "Pizza Roma Casablanca #017", "city": "Casablanca", "category": "pizza", "latitude": 33.641319, "longitude": -7.520061}
+{"restaurant_id": "R-018", "name": "Sakura Marrakech #018", "city": "Marrakech", "category": "sushi", "latitude": 31.627203, "longitude": -8.038351}
+{"restaurant_id": "R-019", "name": "KFC Casablanca #019", "city": "Casablanca", "category": "poulet", "latitude": 33.519442, "longitude": -7.689369}
+{"restaurant_id": "R-020", "name": "Chicken Spot Casablanca #020", "city": "Casablanca", "category": "poulet", "latitude": 33.641343, "longitude": -7.532774}
+{"restaurant_id": "R-021", "name": "Le Camion Burger Marrakech #021", "city": "Marrakech", "category": "burger", "latitude": 31.660955, "longitude": -7.934999}
+{"restaurant_id": "R-022", "name": "Le Mandarin Casablanca #022", "city": "Casablanca", "category": "asiatique", "latitude": 33.523484, "longitude": -7.64626}
+{"restaurant_id": "R-023", "name": "Pizza Factory Casablanca #023", "city": "Casablanca", "category": "pizza", "latitude": 33.610818, "longitude": -7.677608}
+{"restaurant_id": "R-024", "name": "Salad Bar Marrakech #024", "city": "Marrakech", "category": "salade", "latitude": 31.557523, "longitude": -7.985742}
+{"restaurant_id": "R-025", "name": "Sushi Shop Tanger #025", "city": "Tanger", "category": "sushi", "latitude": 35.833225, "longitude": -5.917978}
+{"restaurant_id": "R-026", "name": "Sushi Shop Tanger #026", "city": "Tanger", "category": "sushi", "latitude": 35.774706, "longitude": -5.798957}
+{"restaurant_id": "R-027", "name": "Chez Fatima Casablanca #027", "city": "Casablanca", "category": "marocain", "latitude": 33.512282, "longitude": -7.511743}
+{"restaurant_id": "R-028", "name": "Le Riad Rabat #028", "city": "Rabat", "category": "marocain", "latitude": 34.036023, "longitude": -6.817724}
+{"restaurant_id": "R-029", "name": "Poulet Plus Casablanca #029", "city": "Casablanca", "category": "poulet", "latitude": 33.583536, "longitude": -7.626526}
+{"restaurant_id": "R-030", "name": "McDonald's Tanger #030", "city": "Tanger", "category": "burger", "latitude": 35.786656, "longitude": -5.871163}
+{"restaurant_id": "R-031", "name": "Le Camion Burger Casablanca #031", "city": "Casablanca", "category": "burger", "latitude": 33.514041, "longitude": -7.5607}
+{"restaurant_id": "R-032", "name": "Asia Garden Marrakech #032", "city": "Marrakech", "category": "asiatique", "latitude": 31.698143, "longitude": -7.893953}
+{"restaurant_id": "R-033", "name": "Bella Napoli Casablanca #033", "city": "Casablanca", "category": "pizza", "latitude": 33.592485, "longitude": -7.577201}
+{"restaurant_id": "R-034", "name": "Tacos de Lyon Casablanca #034", "city": "Casablanca", "category": "tacos", "latitude": 33.579122, "longitude": -7.588623}
+{"restaurant_id": "R-035", "name": "Mikado Marrakech #035", "city": "Marrakech", "category": "sushi", "latitude": 31.690438, "longitude": -7.905246}
+{"restaurant_id": "R-036", "name": "Veggie Corner Casablanca #036", "city": "Casablanca", "category": "salade", "latitude": 33.518339, "longitude": -7.523051}
+{"restaurant_id": "R-037", "name": "Big Burger Casablanca #037", "city": "Casablanca", "category": "burger", "latitude": 33.650517, "longitude": -7.52838}
+{"restaurant_id": "R-038", "name": "Pizza Factory Tanger #038", "city": "Tanger", "category": "pizza", "latitude": 35.727401, "longitude": -5.801322}
+{"restaurant_id": "R-039", "name": "Mikado Casablanca #039", "city": "Casablanca", "category": "sushi", "latitude": 33.511569, "longitude": -7.668393}
+{"restaurant_id": "R-040", "name": "Mikado Tanger #040", "city": "Tanger", "category": "sushi", "latitude": 35.724581, "longitude": -5.891874}
+{"restaurant_id": "R-041", "name": "Green & Co Tanger #041", "city": "Tanger", "category": "salade", "latitude": 35.7895, "longitude": -5.763417}
+{"restaurant_id": "R-042", "name": "Asia Garden Casablanca #042", "city": "Casablanca", "category": "asiatique", "latitude": 33.637954, "longitude": -7.520579}
+{"restaurant_id": "R-043", "name": "Le Tacosier Casablanca #043", "city": "Casablanca", "category": "tacos", "latitude": 33.625796, "longitude": -7.680983}
+{"restaurant_id": "R-044", "name": "Green & Co Marrakech #044", "city": "Marrakech", "category": "salade", "latitude": 31.651438, "longitude": -8.028709}
+{"restaurant_id": "R-045", "name": "Dragon d'Or Tanger #045", "city": "Tanger", "category": "asiatique", "latitude": 35.792407, "longitude": -5.821819}
+{"restaurant_id": "R-046", "name": "Tacos de Lyon Casablanca #046", "city": "Casablanca", "category": "tacos", "latitude": 33.644308, "longitude": -7.551596}
+{"restaurant_id": "R-047", "name": "Tokyo Sushi Marrakech #047", "city": "Marrakech", "category": "sushi", "latitude": 31.555265, "longitude": -8.007257}
+{"restaurant_id": "R-048", "name": "Sakura Rabat #048", "city": "Rabat", "category": "sushi", "latitude": 33.961291, "longitude": -6.879948}
+{"restaurant_id": "R-049", "name": "Domino's Casablanca #049", "city": "Casablanca", "category": "pizza", "latitude": 33.526712, "longitude": -7.639894}
+{"restaurant_id": "R-050", "name": "Tacos Avenue Rabat #050", "city": "Rabat", "category": "tacos", "latitude": 34.065719, "longitude": -6.764773}
+{"restaurant_id": "R-051", "name": "Poulet Plus Rabat #051", "city": "Rabat", "category": "poulet", "latitude": 34.060816, "longitude": -6.756447}
+{"restaurant_id": "R-052", "name": "Riad Marrakchi Rabat #052", "city": "Rabat", "category": "marocain", "latitude": 34.097093, "longitude": -6.779446}
+{"restaurant_id": "R-053", "name": "KFC Rabat #053", "city": "Rabat", "category": "poulet", "latitude": 33.969598, "longitude": -6.756703}
+{"restaurant_id": "R-054", "name": "Poulet Braisé Marrakech #054", "city": "Marrakech", "category": "poulet", "latitude": 31.592189, "longitude": -7.923625}
+{"restaurant_id": "R-055", "name": "Le Tacosier Casablanca #055", "city": "Casablanca", "category": "tacos", "latitude": 33.632647, "longitude": -7.518081}
+{"restaurant_id": "R-056", "name": "Riad Marrakchi Casablanca #056", "city": "Casablanca", "category": "marocain", "latitude": 33.623754, "longitude": -7.597739}
+{"restaurant_id": "R-057", "name": "McDonald's Tanger #057", "city": "Tanger", "category": "burger", "latitude": 35.715168, "longitude": -5.801993}
+{"restaurant_id": "R-058", "name": "Chicken Spot Tanger #058", "city": "Tanger", "category": "poulet", "latitude": 35.724076, "longitude": -5.920116}
+{"restaurant_id": "R-059", "name": "Five Guys Casablanca #059", "city": "Casablanca", "category": "burger", "latitude": 33.595737, "longitude": -7.609864}
+{"restaurant_id": "R-060", "name": "Salad Bar Rabat #060", "city": "Rabat", "category": "salade", "latitude": 33.959355, "longitude": -6.74752}
+{"restaurant_id": "R-061", "name": "Tokyo Sushi Rabat #061", "city": "Rabat", "category": "sushi", "latitude": 34.094905, "longitude": -6.888507}
+{"restaurant_id": "R-062", "name": "Tacos King Casablanca #062", "city": "Casablanca", "category": "tacos", "latitude": 33.56263, "longitude": -7.544091}
+{"restaurant_id": "R-063", "name": "Fresh Salade Marrakech #063", "city": "Marrakech", "category": "salade", "latitude": 31.646493, "longitude": -7.978815}
+{"restaurant_id": "R-064", "name": "Poulet Plus Tanger #064", "city": "Tanger", "category": "poulet", "latitude": 35.709913, "longitude": -5.925123}
+{"restaurant_id": "R-065", "name": "KFC Marrakech #065", "city": "Marrakech", "category": "poulet", "latitude": 31.632687, "longitude": -7.919798}
+{"restaurant_id": "R-066", "name": "La Mounia Casablanca #066", "city": "Casablanca", "category": "marocain", "latitude": 33.562108, "longitude": -7.500025}
+{"restaurant_id": "R-067", "name": "Le Comptoir Vert Rabat #067", "city": "Rabat", "category": "salade", "latitude": 33.991127, "longitude": -6.771997}
+{"restaurant_id": "R-068", "name": "Big Burger Casablanca #068", "city": "Casablanca", "category": "burger", "latitude": 33.542586, "longitude": -7.608121}
+{"restaurant_id": "R-069", "name": "Chicken Spot Casablanca #069", "city": "Casablanca", "category": "poulet", "latitude": 33.581806, "longitude": -7.651432}
+{"restaurant_id": "R-070", "name": "Poulet Braisé Tanger #070", "city": "Tanger", "category": "poulet", "latitude": 35.777982, "longitude": -5.87381}
+{"restaurant_id": "R-071", "name": "Domino's Marrakech #071", "city": "Marrakech", "category": "pizza", "latitude": 31.595406, "longitude": -7.995122}
+{"restaurant_id": "R-072", "name": "Fresh Salade Tanger #072", "city": "Tanger", "category": "salade", "latitude": 35.750186, "longitude": -5.798875}
+{"restaurant_id": "R-073", "name": "Le Mandarin Casablanca #073", "city": "Casablanca", "category": "asiatique", "latitude": 33.598516, "longitude": -7.633043}
+{"restaurant_id": "R-074", "name": "Salad Bar Rabat #074", "city": "Rabat", "category": "salade", "latitude": 34.071848, "longitude": -6.791372}
+{"restaurant_id": "R-075", "name": "McDonald's Tanger #075", "city": "Tanger", "category": "burger", "latitude": 35.80855, "longitude": -5.904529}
+{"restaurant_id": "R-076", "name": "Pizza Hut Casablanca #076", "city": "Casablanca", "category": "pizza", "latitude": 33.65053, "longitude": -7.567545}
+{"restaurant_id": "R-077", "name": "Le Tacosier Rabat #077", "city": "Rabat", "category": "tacos", "latitude": 34.007211, "longitude": -6.815647}
+{"restaurant_id": "R-078", "name": "Chez Fatima Casablanca #078", "city": "Casablanca", "category": "marocain", "latitude": 33.5722, "longitude": -7.641003}
+{"restaurant_id": "R-079", "name": "Pizza Roma Casablanca #079", "city": "Casablanca", "category": "pizza", "latitude": 33.617647, "longitude": -7.646032}
+{"restaurant_id": "R-080", "name": "Wok To Walk Tanger #080", "city": "Tanger", "category": "asiatique", "latitude": 35.768685, "longitude": -5.750506}
+{"restaurant_id": "R-081", "name": "Le Tacosier Rabat #081", "city": "Rabat", "category": "tacos", "latitude": 33.962234, "longitude": -6.848671}
+{"restaurant_id": "R-082", "name": "Fresh Salade Rabat #082", "city": "Rabat", "category": "salade", "latitude": 34.038924, "longitude": -6.797745}
+{"restaurant_id": "R-083", "name": "Poulet Plus Rabat #083", "city": "Rabat", "category": "poulet", "latitude": 34.012246, "longitude": -6.909768}
+{"restaurant_id": "R-084", "name": "Panda Express Marrakech #084", "city": "Marrakech", "category": "asiatique", "latitude": 31.590971, "longitude": -8.031652}
+{"restaurant_id": "R-085", "name": "Big Burger Marrakech #085", "city": "Marrakech", "category": "burger", "latitude": 31.627036, "longitude": -8.033251}
+{"restaurant_id": "R-086", "name": "Wok To Walk Casablanca #086", "city": "Casablanca", "category": "asiatique", "latitude": 33.607267, "longitude": -7.642901}
+{"restaurant_id": "R-087", "name": "Veggie Corner Casablanca #087", "city": "Casablanca", "category": "salade", "latitude": 33.635984, "longitude": -7.673684}
+{"restaurant_id": "R-088", "name": "Edo Sushi Marrakech #088", "city": "Marrakech", "category": "sushi", "latitude": 31.610786, "longitude": -8.050539}
+{"restaurant_id": "R-089", "name": "Dar Tajine Marrakech #089", "city": "Marrakech", "category": "marocain", "latitude": 31.615879, "longitude": -8.014924}
+{"restaurant_id": "R-090", "name": "Panda Express Tanger #090", "city": "Tanger", "category": "asiatique", "latitude": 35.689463, "longitude": -5.767422}
+{"restaurant_id": "R-091", "name": "Poulet Plus Casablanca #091", "city": "Casablanca", "category": "poulet", "latitude": 33.64447, "longitude": -7.685894}
+{"restaurant_id": "R-092", "name": "Le Coq Doré Rabat #092", "city": "Rabat", "category": "poulet", "latitude": 33.941843, "longitude": -6.871248}
+{"restaurant_id": "R-093", "name": "Le Coq Doré Marrakech #093", "city": "Marrakech", "category": "poulet", "latitude": 31.635615, "longitude": -7.934173}
+{"restaurant_id": "R-094", "name": "Chez Fatima Rabat #094", "city": "Rabat", "category": "marocain", "latitude": 33.976007, "longitude": -6.854433}
+{"restaurant_id": "R-095", "name": "Bella Napoli Marrakech #095", "city": "Marrakech", "category": "pizza", "latitude": 31.603281, "longitude": -7.945272}
+{"restaurant_id": "R-096", "name": "Poulet Braisé Casablanca #096", "city": "Casablanca", "category": "poulet", "latitude": 33.627581, "longitude": -7.505892}
+{"restaurant_id": "R-097", "name": "Bella Napoli Casablanca #097", "city": "Casablanca", "category": "pizza", "latitude": 33.587803, "longitude": -7.5572}
+{"restaurant_id": "R-098", "name": "Le Tacosier Tanger #098", "city": "Tanger", "category": "tacos", "latitude": 35.701212, "longitude": -5.84166}
+{"restaurant_id": "R-099", "name": "Domino's Rabat #099", "city": "Rabat", "category": "pizza", "latitude": 34.001557, "longitude": -6.899268}
+{"restaurant_id": "R-100", "name": "Veggie Corner Casablanca #100", "city": "Casablanca", "category": "salade", "latitude": 33.614897, "longitude": -7.613975}
+{"restaurant_id": "R-101", "name": "Chicken Spot Tanger #101", "city": "Tanger", "category": "poulet", "latitude": 35.813086, "longitude": -5.839939}
+{"restaurant_id": "R-102", "name": "Domino's Casablanca #102", "city": "Casablanca", "category": "pizza", "latitude": 33.528976, "longitude": -7.676076}
+{"restaurant_id": "R-103", "name": "Pizza Roma Casablanca #103", "city": "Casablanca", "category": "pizza", "latitude": 33.645038, "longitude": -7.649928}
+{"restaurant_id": "R-104", "name": "Pizza Factory Tanger #104", "city": "Tanger", "category": "pizza", "latitude": 35.703881, "longitude": -5.908756}
+{"restaurant_id": "R-105", "name": "Tacos King Rabat #105", "city": "Rabat", "category": "tacos", "latitude": 34.092541, "longitude": -6.848593}
+{"restaurant_id": "R-106", "name": "Five Guys Rabat #106", "city": "Rabat", "category": "burger", "latitude": 33.967746, "longitude": -6.820151}
+{"restaurant_id": "R-107", "name": "O'Tacos Marrakech #107", "city": "Marrakech", "category": "tacos", "latitude": 31.703855, "longitude": -8.05948}
+{"restaurant_id": "R-108", "name": "Domino's Marrakech #108", "city": "Marrakech", "category": "pizza", "latitude": 31.641627, "longitude": -7.899495}
+{"restaurant_id": "R-109", "name": "Le Coq Doré Tanger #109", "city": "Tanger", "category": "poulet", "latitude": 35.830135, "longitude": -5.894334}
+{"restaurant_id": "R-110", "name": "Dar Tajine Marrakech #110", "city": "Marrakech", "category": "marocain", "latitude": 31.661051, "longitude": -8.020783}
+{"restaurant_id": "R-111", "name": "Tacos King Tanger #111", "city": "Tanger", "category": "tacos", "latitude": 35.804722, "longitude": -5.864559}
+{"restaurant_id": "R-112", "name": "Chicken Spot Marrakech #112", "city": "Marrakech", "category": "poulet", "latitude": 31.560533, "longitude": -7.951591}
+{"restaurant_id": "R-113", "name": "Bella Napoli Casablanca #113", "city": "Casablanca", "category": "pizza", "latitude": 33.624673, "longitude": -7.668692}
+{"restaurant_id": "R-114", "name": "Fresh Salade Casablanca #114", "city": "Casablanca", "category": "salade", "latitude": 33.606269, "longitude": -7.602703}
+{"restaurant_id": "R-115", "name": "Big Burger Tanger #115", "city": "Tanger", "category": "burger", "latitude": 35.808812, "longitude": -5.826365}
+{"restaurant_id": "R-116", "name": "Panda Express Marrakech #116", "city": "Marrakech", "category": "asiatique", "latitude": 31.619192, "longitude": -7.934895}
+{"restaurant_id": "R-117", "name": "Five Guys Marrakech #117", "city": "Marrakech", "category": "burger", "latitude": 31.685774, "longitude": -7.914954}
+{"restaurant_id": "R-118", "name": "Tacos Avenue Marrakech #118", "city": "Marrakech", "category": "tacos", "latitude": 31.690561, "longitude": -8.032327}
+{"restaurant_id": "R-119", "name": "Dragon d'Or Marrakech #119", "city": "Marrakech", "category": "asiatique", "latitude": 31.647153, "longitude": -8.005302}
+{"restaurant_id": "R-120", "name": "Bella Napoli Casablanca #120", "city": "Casablanca", "category": "pizza", "latitude": 33.629252, "longitude": -7.653432}
+{"restaurant_id": "R-121", "name": "La Mounia Rabat #121", "city": "Rabat", "category": "marocain", "latitude": 34.068553, "longitude": -6.873532}
+{"restaurant_id": "R-122", "name": "Big Burger Casablanca #122", "city": "Casablanca", "category": "burger", "latitude": 33.494724, "longitude": -7.500187}
+{"restaurant_id": "R-123", "name": "O'Tacos Casablanca #123", "city": "Casablanca", "category": "tacos", "latitude": 33.608312, "longitude": -7.592084}
+{"restaurant_id": "R-124", "name": "Chez Fatima Rabat #124", "city": "Rabat", "category": "marocain", "latitude": 34.044244, "longitude": -6.843436}
+{"restaurant_id": "R-125", "name": "Pizza Roma Tanger #125", "city": "Tanger", "category": "pizza", "latitude": 35.726578, "longitude": -5.85312}
+{"restaurant_id": "R-126", "name": "La Mounia Rabat #126", "city": "Rabat", "category": "marocain", "latitude": 34.047134, "longitude": -6.867796}
+{"restaurant_id": "R-127", "name": "Fresh Salade Rabat #127", "city": "Rabat", "category": "salade", "latitude": 34.100361, "longitude": -6.831522}
+{"restaurant_id": "R-128", "name": "Fresh Salade Casablanca #128", "city": "Casablanca", "category": "salade", "latitude": 33.536447, "longitude": -7.639519}
+{"restaurant_id": "R-129", "name": "O'Tacos Casablanca #129", "city": "Casablanca", "category": "tacos", "latitude": 33.543588, "longitude": -7.541224}
+{"restaurant_id": "R-130", "name": "Edo Sushi Rabat #130", "city": "Rabat", "category": "sushi", "latitude": 33.975522, "longitude": -6.84476}
+{"restaurant_id": "R-131", "name": "Burger King Rabat #131", "city": "Rabat", "category": "burger", "latitude": 34.074121, "longitude": -6.882351}
+{"restaurant_id": "R-132", "name": "Green & Co Casablanca #132", "city": "Casablanca", "category": "salade", "latitude": 33.541463, "longitude": -7.548196}
+{"restaurant_id": "R-133", "name": "Mikado Rabat #133", "city": "Rabat", "category": "sushi", "latitude": 33.948183, "longitude": -6.930695}
+{"restaurant_id": "R-134", "name": "McDonald's Rabat #134", "city": "Rabat", "category": "burger", "latitude": 34.042959, "longitude": -6.791042}
+{"restaurant_id": "R-135", "name": "Tacos de Lyon Tanger #135", "city": "Tanger", "category": "tacos", "latitude": 35.77135, "longitude": -5.840121}
+{"restaurant_id": "R-136", "name": "Asia Garden Marrakech #136", "city": "Marrakech", "category": "asiatique", "latitude": 31.578998, "longitude": -8.070825}
+{"restaurant_id": "R-137", "name": "Wok To Walk Casablanca #137", "city": "Casablanca", "category": "asiatique", "latitude": 33.624639, "longitude": -7.609659}
+{"restaurant_id": "R-138", "name": "Tacos King Tanger #138", "city": "Tanger", "category": "tacos", "latitude": 35.780211, "longitude": -5.923278}
+{"restaurant_id": "R-139", "name": "Tokyo Sushi Marrakech #139", "city": "Marrakech", "category": "sushi", "latitude": 31.70136, "longitude": -8.064064}
+{"restaurant_id": "R-140", "name": "Dar Tajine Casablanca #140", "city": "Casablanca", "category": "marocain", "latitude": 33.582392, "longitude": -7.606565}
+{"restaurant_id": "R-141", "name": "Le Riad Casablanca #141", "city": "Casablanca", "category": "marocain", "latitude": 33.55396, "longitude": -7.508099}
+{"restaurant_id": "R-142", "name": "Big Burger Marrakech #142", "city": "Marrakech", "category": "burger", "latitude": 31.707905, "longitude": -8.020024}
+{"restaurant_id": "R-143", "name": "Pizza Factory Casablanca #143", "city": "Casablanca", "category": "pizza", "latitude": 33.646717, "longitude": -7.669953}
+{"restaurant_id": "R-144", "name": "Riad Marrakchi Casablanca #144", "city": "Casablanca", "category": "marocain", "latitude": 33.535443, "longitude": -7.673563}
+{"restaurant_id": "R-145", "name": "Riad Marrakchi Rabat #145", "city": "Rabat", "category": "marocain", "latitude": 34.029219, "longitude": -6.910293}
+{"restaurant_id": "R-146", "name": "Le Coq Doré Casablanca #146", "city": "Casablanca", "category": "poulet", "latitude": 33.603399, "longitude": -7.595818}
+{"restaurant_id": "R-147", "name": "Pizza Hut Marrakech #147", "city": "Marrakech", "category": "pizza", "latitude": 31.595597, "longitude": -8.024556}
+{"restaurant_id": "R-148", "name": "Wok To Walk Casablanca #148", "city": "Casablanca", "category": "asiatique", "latitude": 33.603082, "longitude": -7.505018}
+{"restaurant_id": "R-149", "name": "Chez Fatima Rabat #149", "city": "Rabat", "category": "marocain", "latitude": 33.959264, "longitude": -6.896638}
+{"restaurant_id": "R-150", "name": "Mikado Casablanca #150", "city": "Casablanca", "category": "sushi", "latitude": 33.625361, "longitude": -7.675518}
+{"restaurant_id": "R-151", "name": "Mikado Marrakech #151", "city": "Marrakech", "category": "sushi", "latitude": 31.644707, "longitude": -7.916252}
+{"restaurant_id": "R-152", "name": "Le Camion Burger Rabat #152", "city": "Rabat", "category": "burger", "latitude": 33.960797, "longitude": -6.803864}
+{"restaurant_id": "R-153", "name": "Chicken Spot Casablanca #153", "city": "Casablanca", "category": "poulet", "latitude": 33.573176, "longitude": -7.591041}
+{"restaurant_id": "R-154", "name": "Tacos King Casablanca #154", "city": "Casablanca", "category": "tacos", "latitude": 33.499478, "longitude": -7.603394}
+{"restaurant_id": "R-155", "name": "Le Comptoir Vert Rabat #155", "city": "Rabat", "category": "salade", "latitude": 33.980959, "longitude": -6.923335}
+{"restaurant_id": "R-156", "name": "Domino's Rabat #156", "city": "Rabat", "category": "pizza", "latitude": 34.0331, "longitude": -6.788978}
+{"restaurant_id": "R-157", "name": "Sakura Casablanca #157", "city": "Casablanca", "category": "sushi", "latitude": 33.576134, "longitude": -7.601354}
+{"restaurant_id": "R-158", "name": "McDonald's Rabat #158", "city": "Rabat", "category": "burger", "latitude": 34.100411, "longitude": -6.854423}
+{"restaurant_id": "R-159", "name": "Wok To Walk Tanger #159", "city": "Tanger", "category": "asiatique", "latitude": 35.754702, "longitude": -5.85233}
+{"restaurant_id": "R-160", "name": "Salad Bar Tanger #160", "city": "Tanger", "category": "salade", "latitude": 35.816737, "longitude": -5.868039}
+{"restaurant_id": "R-161", "name": "Asia Garden Rabat #161", "city": "Rabat", "category": "asiatique", "latitude": 34.046913, "longitude": -6.86151}
+{"restaurant_id": "R-162", "name": "Bella Napoli Tanger #162", "city": "Tanger", "category": "pizza", "latitude": 35.69359, "longitude": -5.88352}
+{"restaurant_id": "R-163", "name": "Le Tacosier Casablanca #163", "city": "Casablanca", "category": "tacos", "latitude": 33.631486, "longitude": -7.524815}
+{"restaurant_id": "R-164", "name": "Pizza Factory Tanger #164", "city": "Tanger", "category": "pizza", "latitude": 35.753416, "longitude": -5.923159}
+{"restaurant_id": "R-165", "name": "Le Comptoir Vert Rabat #165", "city": "Rabat", "category": "salade", "latitude": 34.061931, "longitude": -6.816518}
+{"restaurant_id": "R-166", "name": "Pizza Hut Tanger #166", "city": "Tanger", "category": "pizza", "latitude": 35.722229, "longitude": -5.907797}
+{"restaurant_id": "R-167", "name": "Le Camion Burger Casablanca #167", "city": "Casablanca", "category": "burger", "latitude": 33.634035, "longitude": -7.592858}
+{"restaurant_id": "R-168", "name": "Pizza Factory Casablanca #168", "city": "Casablanca", "category": "pizza", "latitude": 33.62099, "longitude": -7.547843}
+{"restaurant_id": "R-169", "name": "Big Burger Casablanca #169", "city": "Casablanca", "category": "burger", "latitude": 33.495288, "longitude": -7.608202}
+{"restaurant_id": "R-170", "name": "Dar Tajine Marrakech #170", "city": "Marrakech", "category": "marocain", "latitude": 31.623332, "longitude": -8.057607}
+{"restaurant_id": "R-171", "name": "Sakura Rabat #171", "city": "Rabat", "category": "sushi", "latitude": 34.090124, "longitude": -6.883228}
+{"restaurant_id": "R-172", "name": "Le Camion Burger Casablanca #172", "city": "Casablanca", "category": "burger", "latitude": 33.626656, "longitude": -7.493751}
+{"restaurant_id": "R-173", "name": "Chez Fatima Rabat #173", "city": "Rabat", "category": "marocain", "latitude": 34.029102, "longitude": -6.864883}
+{"restaurant_id": "R-174", "name": "Sushi Shop Tanger #174", "city": "Tanger", "category": "sushi", "latitude": 35.7237, "longitude": -5.775999}
+{"restaurant_id": "R-175", "name": "Chicken Spot Tanger #175", "city": "Tanger", "category": "poulet", "latitude": 35.82898, "longitude": -5.832452}
+{"restaurant_id": "R-176", "name": "Domino's Casablanca #176", "city": "Casablanca", "category": "pizza", "latitude": 33.609268, "longitude": -7.522305}
+{"restaurant_id": "R-177", "name": "Le Mandarin Marrakech #177", "city": "Marrakech", "category": "asiatique", "latitude": 31.620948, "longitude": -7.984232}
+{"restaurant_id": "R-178", "name": "Le Comptoir Vert Tanger #178", "city": "Tanger", "category": "salade", "latitude": 35.80156, "longitude": -5.858558}
+{"restaurant_id": "R-179", "name": "Green & Co Marrakech #179", "city": "Marrakech", "category": "salade", "latitude": 31.706424, "longitude": -8.033339}
+{"restaurant_id": "R-180", "name": "Poulet Braisé Marrakech #180", "city": "Marrakech", "category": "poulet", "latitude": 31.686462, "longitude": -7.998945}
+{"restaurant_id": "R-181", "name": "Fresh Salade Casablanca #181", "city": "Casablanca", "category": "salade", "latitude": 33.605936, "longitude": -7.527518}
+{"restaurant_id": "R-182", "name": "Poulet Braisé Casablanca #182", "city": "Casablanca", "category": "poulet", "latitude": 33.572353, "longitude": -7.682396}
+{"restaurant_id": "R-183", "name": "Salad Bar Casablanca #183", "city": "Casablanca", "category": "salade", "latitude": 33.63297, "longitude": -7.601739}
+{"restaurant_id": "R-184", "name": "Wok To Walk Casablanca #184", "city": "Casablanca", "category": "asiatique", "latitude": 33.608691, "longitude": -7.607804}
+{"restaurant_id": "R-185", "name": "Sushi Shop Casablanca #185", "city": "Casablanca", "category": "sushi", "latitude": 33.568218, "longitude": -7.495959}
+{"restaurant_id": "R-186", "name": "Le Comptoir Vert Rabat #186", "city": "Rabat", "category": "salade", "latitude": 34.051733, "longitude": -6.811633}
+{"restaurant_id": "R-187", "name": "Le Comptoir Vert Marrakech #187", "city": "Marrakech", "category": "salade", "latitude": 31.610302, "longitude": -8.017768}
+{"restaurant_id": "R-188", "name": "Dragon d'Or Casablanca #188", "city": "Casablanca", "category": "asiatique", "latitude": 33.498844, "longitude": -7.676116}
+{"restaurant_id": "R-189", "name": "McDonald's Marrakech #189", "city": "Marrakech", "category": "burger", "latitude": 31.668983, "longitude": -7.994306}
+{"restaurant_id": "R-190", "name": "Tacos de Lyon Tanger #190", "city": "Tanger", "category": "tacos", "latitude": 35.750489, "longitude": -5.7952}
+{"restaurant_id": "R-191", "name": "Pizza Roma Casablanca #191", "city": "Casablanca", "category": "pizza", "latitude": 33.545, "longitude": -7.678576}
+{"restaurant_id": "R-192", "name": "Veggie Corner Tanger #192", "city": "Tanger", "category": "salade", "latitude": 35.74841, "longitude": -5.885161}
+{"restaurant_id": "R-193", "name": "Poulet Plus Casablanca #193", "city": "Casablanca", "category": "poulet", "latitude": 33.602188, "longitude": -7.653789}
+{"restaurant_id": "R-194", "name": "Sushi Shop Casablanca #194", "city": "Casablanca", "category": "sushi", "latitude": 33.590619, "longitude": -7.613291}
+{"restaurant_id": "R-195", "name": "Chez Fatima Casablanca #195", "city": "Casablanca", "category": "marocain", "latitude": 33.639153, "longitude": -7.661176}
+{"restaurant_id": "R-196", "name": "Asia Garden Casablanca #196", "city": "Casablanca", "category": "asiatique", "latitude": 33.566631, "longitude": -7.556432}
+{"restaurant_id": "R-197", "name": "Asia Garden Tanger #197", "city": "Tanger", "category": "asiatique", "latitude": 35.787918, "longitude": -5.902405}
+{"restaurant_id": "R-198", "name": "Asia Garden Casablanca #198", "city": "Casablanca", "category": "asiatique", "latitude": 33.651124, "longitude": -7.629969}
+{"restaurant_id": "R-199", "name": "Chicken Spot Casablanca #199", "city": "Casablanca", "category": "poulet", "latitude": 33.566194, "longitude": -7.629376}
+{"restaurant_id": "R-200", "name": "Le Coq Doré Tanger #200", "city": "Tanger", "category": "poulet", "latitude": 35.696565, "longitude": -5.857727}

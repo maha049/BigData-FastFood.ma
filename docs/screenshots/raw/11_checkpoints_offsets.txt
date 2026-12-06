@@ -1,0 +1,28 @@
+$ mc ls local/lake/checkpoints/partie6/silver/offsets/
+[2026-12-05 16:34:30 UTC]   675B STANDARD 0
+...
+[2026-12-05 16:39:40 UTC]   691B STANDARD 14   <- dernier batch avant l'arret
+[2026-12-05 16:50:10 UTC]   693B STANDARD 15   <- 1er batch du cycle 2
+...
+[2026-12-05 17:01:40 UTC]   693B STANDARD 34
+# 35 fichiers (0 a 34) : la numerotation continue apres la pause
+
+$ mc cat local/lake/checkpoints/partie6/silver/offsets/14
+{"orders":{"2":10216,"1":9777,"0":9985}}
+
+$ mc cat local/lake/checkpoints/partie6/silver/offsets/15
+{"orders":{"2":10897,"1":10428,"0":10651}}
+
+# Le batch 15 (cycle 2) demarre aux offsets du batch 14 (cycle 1) :
+#   partition 0 :  9985 -> 10651 (666 messages)
+#   partition 1 :  9777 -> 10428 (651 messages)
+#   partition 2 : 10216 -> 10897 (681 messages)
+
+$ spark-submit verify_reprise.py
+AVANT redemarrage (batches 0..14) : 15674 lignes
+APRES redemarrage (batches 15..34) : 11924 lignes
+TOTAL relu dans Silver            : 27598 lignes
+Somme avant + apres               : 27598 lignes
+Evenements consommes par le 1er batch du cycle 2 : 1998
+# 15 674 + 11 924 = 27 598 : aucune perte, aucun doublon
+# (comptage reconstruit depuis _spark_metadata et les fichiers Parquet)

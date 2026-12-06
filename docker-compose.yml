@@ -1,0 +1,250 @@
+# =============================================================================
+# Projet Écosystème Big Data 2 - FastFood.ma
+# Pipeline temps réel Spark + Kafka + MinIO
+#
+#   docker compose up -d --build
+#   Spark Master UI : http://localhost:18081 (interne 8080)
+#   Spark History   : http://localhost:18080
+#   MinIO Console   : http://localhost:9001  (minioadmin / minioadmin)
+#   Jupyter Lab     : http://localhost:8888
+# =============================================================================
+name: fastfood-bigdata
+
+x-spark-common: &spark-common
+  build:
+    context: ./docker/spark
+    dockerfile: Dockerfile
+  image: fastfood-spark:3.5.1
+  environment:
+    SPARK_NO_DAEMONIZE: "true"
+  volumes:
+    - ./scripts:/opt/workspace/scripts
+    - ./data:/opt/workspace/data
+    - ./notebooks:/opt/workspace/notebooks
+    - ./producer.py:/opt/workspace/producer.py:ro
+    - ./spark-events:/opt/spark-events
+
+services:
+  # ---------------------------------------------------------------------------
+  # Kafka en mode KRaft (sans ZooKeeper), 1 broker combiné controller
+  # ---------------------------------------------------------------------------
+  kafka:
+    image: apache/kafka:3.7.1
+    container_name: kafka
+    hostname: kafka
+    ports:
+      - "9092:9092"
+    environment:
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_LISTENERS: "INTERNAL://0.0.0.0:29092,EXTERNAL://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093"
+      KAFKA_ADVERTISED_LISTENERS: "INTERNAL://kafka:29092,EXTERNAL://localhost:9092"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "INTERNAL"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_DEFAULT_REPLICATION_FACTOR: "1"
+      KAFKA_NUM_PARTITIONS: "3"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:29092 >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+      start_period: 20s
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+
+  # Création du topic orders (3 partitions)
+  kafka-init:
+    image: apache/kafka:3.7.1
+    container_name: kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -e
+        echo ">> Création du topic orders (3 partitions)..."
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 \
+          --create --if-not-exists --topic orders \
+          --partitions 3 --replication-factor 1
+        echo ">> Description du topic :"
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --describe --topic orders
+    restart: "no"
+
+  # ---------------------------------------------------------------------------
+  # MinIO (stockage objet compatible S3) + initialisation du bucket lake
+  # NB : les images officielles minio/minio ne sont plus publiques sur Docker
+  # Hub ; on utilise les images Bitnami "legacy" (équivalentes, MinIO inclus).
+  # ---------------------------------------------------------------------------
+  minio:
+    image: bitnamilegacy/minio:2025.4.22
+    container_name: minio
+    hostname: minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+      MINIO_DEFAULT_BUCKETS: lake
+      MINIO_BROWSER: "on"
+    volumes:
+      - minio-data:/bitnami/minio/data
+
+  # Création du bucket lake + arborescence bronze / silver / gold / checkpoints
+  minio-init:
+    image: bitnamilegacy/minio-client:latest
+    container_name: minio-init
+    depends_on:
+      - minio
+    environment:
+      MC_HOST_local: http://minioadmin:minioadmin@minio:9000
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        echo ">> Attente de MinIO..."
+        until mc ls local >/dev/null 2>&1; do
+          echo "   MinIO pas encore prêt, nouvelle tentative..."; sleep 3
+        done
+        echo ">> Création du bucket lake et des couches..."
+        mc mb --ignore-existing local/lake
+        mc mb --ignore-existing local/lake/bronze
+        mc mb --ignore-existing local/lake/bronze/history
+        mc mb --ignore-existing local/lake/bronze/orders_raw
+        mc mb --ignore-existing local/lake/silver
+        mc mb --ignore-existing local/lake/silver/orders_history
+        mc mb --ignore-existing local/lake/silver/orders_clean
+        mc mb --ignore-existing local/lake/gold
+        mc mb --ignore-existing local/lake/gold/kpi_city_10min
+        mc mb --ignore-existing local/lake/referentiel
+        mc mb --ignore-existing local/lake/checkpoints
+        # Référentiel restaurants (copié depuis le volume monté)
+        if [ -f /data/restaurants.json ]; then
+          mc cp /data/restaurants.json local/lake/referentiel/restaurants.json
+        fi
+        echo ">> Contenu du bucket lake :"
+        mc ls -r local/lake/
+    volumes:
+      - ./data:/data:ro
+    restart: "no"
+
+  # Conteneur utilitaire persistant pour lancer des commandes `mc`
+  minio-client:
+    image: bitnamilegacy/minio-client:latest
+    container_name: minio-client
+    depends_on:
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      MC_HOST_local: http://minioadmin:minioadmin@minio:9000
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        echo ">> minio-client prêt (alias 'local' via MC_HOST_local)."
+        sleep infinity
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # Cluster Spark standalone : 1 master + 2 workers
+  # ---------------------------------------------------------------------------
+  spark-master:
+    <<: *spark-common
+    container_name: spark-master
+    hostname: spark-master
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+      --host spark-master --port 7077 --webui-port 8080
+    ports:
+      # 8080 est souvent pris par d'autres projets ; on publie l'UI master
+      # sur 18081 (le port interne reste 8080).
+      - "18081:8080"
+      - "7077:7077"
+      - "4040:4040"
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_MASTER_HOST: spark-master
+
+  spark-worker-1:
+    <<: *spark-common
+    container_name: spark-worker-1
+    hostname: spark-worker-1
+    depends_on:
+      - spark-master
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077 --webui-port 8081 --cores 2 --memory 2g
+    ports:
+      - "8081:8081"
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "2"
+      SPARK_WORKER_MEMORY: "2g"
+
+  spark-worker-2:
+    <<: *spark-common
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    depends_on:
+      - spark-master
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077 --webui-port 8082 --cores 2 --memory 2g
+    ports:
+      - "8082:8082"
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "2"
+      SPARK_WORKER_MEMORY: "2g"
+
+  # Serveur d'historique : permet de consulter le DAG/stages des jobs terminés
+  spark-history:
+    <<: *spark-common
+    container_name: spark-history
+    hostname: spark-history
+    depends_on:
+      - spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.history.HistoryServer
+    ports:
+      - "18080:18080"
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_HISTORY_OPTS: "-Dspark.history.fs.logDirectory=file:///opt/spark-events -Dspark.history.ui.port=18080"
+
+  # ---------------------------------------------------------------------------
+  # Jupyter Lab (driver PySpark + notebooks)
+  # ---------------------------------------------------------------------------
+  jupyter:
+    <<: *spark-common
+    container_name: jupyter
+    hostname: jupyter
+    depends_on:
+      - spark-master
+    command: >
+      jupyter lab
+      --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+      --ServerApp.token= --ServerApp.password=
+      --ServerApp.root_dir=/opt/workspace
+      --ServerApp.allow_origin=*
+    ports:
+      - "8888:8888"
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_MASTER_URL: spark://spark-master:7077
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      PYSPARK_PYTHON: python3
+      PYSPARK_DRIVER_PYTHON: python3
+
+volumes:
+  kafka-data:
+  minio-data:

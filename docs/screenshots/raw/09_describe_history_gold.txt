@@ -1,0 +1,17 @@
+$ docker compose exec spark-master /opt/spark/bin/spark-sql \
+    --master spark://spark-master:7077 \
+    -e "DESCRIBE HISTORY delta.`s3a://lake/gold/kpi_city_10min`"
+
+DESCRIBE HISTORY :
++-------+-------------------+----------------+--------------------------------------------------------------------------------------+
+|version|timestamp          |operation       |operationParameters                                                                   |
++-------+-------------------+----------------+--------------------------------------------------------------------------------------+
+|34     |2026-12-05 17:08:07|STREAMING UPDATE|{outputMode -> Append, queryId -> 3a7b43fe-06c7-4b7a-a245-3ebc6c71a59a, epochId -> 34}|
+|33     |2026-12-05 17:07:38|STREAMING UPDATE|{outputMode -> Append, queryId -> 3a7b43fe-06c7-4b7a-a245-3ebc6c71a59a, epochId -> 33}|
+|32     |2026-12-05 17:07:07|STREAMING UPDATE|{outputMode -> Append, queryId -> 3a7b43fe-06c7-4b7a-a245-3ebc6c71a59a, epochId -> 32}|
+|31     |2026-12-05 17:06:37|STREAMING UPDATE|{outputMode -> Append, queryId -> 3a7b43fe-06c7-4b7a-a245-3ebc6c71a59a, epochId -> 31}|
+|30     |2026-12-05 17:06:08|STREAMING UPDATE|{outputMode -> Append, queryId -> 3a7b43fe-06c7-4b7a-a245-3ebc6c71a59a, epochId -> 30}|
++-------+-------------------+----------------+--------------------------------------------------------------------------------------+
+
+# 35 versions (0 a 34), toutes STREAMING UPDATE
+# un commit ACID Delta par micro-batch du sink Gold
